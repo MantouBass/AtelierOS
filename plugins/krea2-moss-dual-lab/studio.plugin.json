@@ -1,0 +1,354 @@
+{
+  "contract_version": "1.0.0",
+  "id": "krea2-moss-dual-lab",
+  "name": "Krea2+MOSS 极致双采实验室",
+  "version": "1.0.0",
+  "category": "image",
+  "layout_mode": "workbench",
+  "icon": "image",
+  "description": "独立 ComfyUI 文生图工作台，支持 Krea2 一采、MOSS SFT Refiner 二采和可选的 SeedVR2 + TTP 分块放大，成图自动同步至全局素材架。",
+  "guide_steps": [
+    "① 填写画面提示词，按需填写负向提示词或绑定提示词润色模型。",
+    "② 选择画幅、分辨率和两段风格及 LoRA 配方，提交 Krea2 一采与 MOSS 二采，按需启用 SeedVR2 + TTP 分块放大。",
+    "③ 在画廊查看成图。图片保存到 ComfyUI/output/AI_Image_Lab/krea2_moss/，并同步至全局「素材架」。"
+  ],
+  "adapter": {
+    "type": "python_cli",
+    "script": "scripts/studio_adapter.py",
+    "python_discovery": [
+      "env:STUDIO_PYTHON",
+      "comfy_portable",
+      "system_python"
+    ],
+    "skill_doc": "SKILL.md",
+    "version_file": "VERSION"
+  },
+  "compute_profiles": [
+    {
+      "id": "local_comfyui",
+      "label": "本机 ComfyUI（Krea2+MOSS）",
+      "connection_kind": "comfyui",
+      "default": true,
+      "description": "使用本机 ComfyUI 运行双采与可选放大。"
+    },
+    {
+      "id": "remote_comfyui",
+      "label": "局域网或远程 ComfyUI",
+      "connection_kind": "comfyui",
+      "default": false,
+      "description": "连接已配置双采所需模型与节点的远程 ComfyUI 实例。"
+    }
+  ],
+  "model_roles": [
+    {
+      "id": "director",
+      "label": "提示词润色模型（可选）",
+      "required": false,
+      "recommended_tier": "economy",
+      "examples": [
+        "DeepSeek",
+        "GPT-5.6",
+        "Gemini 4 Neon"
+      ]
+    }
+  ],
+  "inputs": [
+    "document"
+  ],
+  "outputs": [
+    "image"
+  ],
+  "surfaces": [
+    "parameter_form",
+    "image_gallery",
+    "live_progress",
+    "artifact_shelf"
+  ],
+  "controls": [
+    {
+      "name": "prompt",
+      "label": "画面提示词 (Prompt)",
+      "description": "描述主体、构图、环境、光线和材质。",
+      "type": "textarea",
+      "required": true,
+      "default": ""
+    },
+    {
+      "name": "negative_prompt",
+      "label": "负向提示词（可选）",
+      "description": "按需排除水印、文字、边框等画面元素。",
+      "type": "text",
+      "required": false,
+      "default": ""
+    },
+    {
+      "name": "aspect",
+      "label": "画面比例",
+      "type": "segmented",
+      "default": "16:9",
+      "options": [
+        {
+          "value": "16:9",
+          "label": "16:9 横屏"
+        },
+        {
+          "value": "9:16",
+          "label": "9:16 竖屏"
+        },
+        {
+          "value": "1:1",
+          "label": "1:1 方形"
+        },
+        {
+          "value": "3:4",
+          "label": "3:4 海报"
+        },
+        {
+          "value": "4:3",
+          "label": "4:3 经典"
+        }
+      ]
+    },
+    {
+      "name": "resolution",
+      "label": "双采分辨率",
+      "type": "segmented",
+      "default": "1080p",
+      "options": [
+        {
+          "value": "1080p",
+          "label": "1080p"
+        },
+        {
+          "value": "2k",
+          "label": "2K"
+        }
+      ]
+    },
+    {
+      "name": "krea2_style",
+      "label": "Krea2 一采模型风格",
+      "type": "select",
+      "default": "krea2_turbo",
+      "options": [
+        {
+          "value": "krea2_turbo",
+          "label": "默认原配：Krea2 Turbo FP8/INT8 极速一采（推荐）"
+        },
+        {
+          "value": "cinematic_director",
+          "label": "电影导演构图（Krea2-serendipity_v30）：适合有空间纵深的多主体画面"
+        },
+        {
+          "value": "asian_portrait",
+          "label": "东亚写实人像（Krea2-intorealismAsian_v1）：保留面部特征和人物辨识度"
+        },
+        {
+          "value": "raw_film_skin",
+          "label": "RAW 电影胶片（Krea2-moodyKrea2Mix_v8）：刻画毛孔、发丝与衣料细节"
+        },
+        {
+          "value": "natural_camera",
+          "label": "日常相机写实（Krea2-Softrealism_v10）：自然抓拍、都市人物和室内场景"
+        },
+        {
+          "value": "beauty_aesthetic",
+          "label": "唯美写实（Krea2-AingmixKrea2Kroma_v10）：古风人像与柔和光影"
+        },
+        {
+          "value": "landscape_art",
+          "label": "史诗风景与概念艺术（Krea2-rayArtshoot_v5）：宏大环境构图"
+        },
+        {
+          "value": "minimal_realism",
+          "label": "极简写实（Krea2-kWALUAN_v08）：适合叠加风格 LoRA 的相机质感"
+        },
+        {
+          "value": "photo_flex",
+          "label": "通用照片写实（Krea2-intorealismKrea2_v40）：兼顾人物、环境和道具"
+        },
+        {
+          "value": "semi_anime",
+          "label": "半写实动漫（Krea2-kALUAN_v03）：兼顾动画表现力与立体光影"
+        },
+        {
+          "value": "anime_genesis",
+          "label": "纯 2D 动漫插画（Krea2-seeKrea2_genesis_v2）：番剧风格与角色立绘"
+        }
+      ]
+    },
+    {
+      "name": "krea2_lora_preset",
+      "label": "Krea2 一采 LoRA 配方",
+      "type": "select",
+      "default": "dual_mj_cinema",
+      "options": [
+        {
+          "value": "dual_mj_cinema",
+          "label": "默认双采：MJ 影视柔光 + MJ 风格滤镜叠搭（推荐）"
+        },
+        {
+          "value": "none",
+          "label": "纯净主模型（不额外叠 LoRA）"
+        },
+        {
+          "value": "quad_view",
+          "label": "角色四视图（QuadView）：约束多角度角色设定的一致性"
+        },
+        {
+          "value": "guofeng_classic",
+          "label": "古韵国风：古装人物、传统建筑与东方山水"
+        },
+        {
+          "value": "epic_cinematic_light",
+          "label": "史诗电影柔光（MJ 影视柔光）：风景空镜和电影感人像"
+        },
+        {
+          "value": "mj_color_filter",
+          "label": "电影色彩（MJ 风格滤镜）：强化影调层次"
+        },
+        {
+          "value": "fantasy_realism",
+          "label": "真实幻想：兼顾写实肤质与仙侠、奇幻场景的光影"
+        },
+        {
+          "value": "asian_hina_portrait",
+          "label": "亚洲精细人像（Hina v4）：强化面部细节和清透肤质"
+        },
+        {
+          "value": "charm_style",
+          "label": "唯美氛围（Cc 风情万种）：古风、民国与都市剧情人物定妆"
+        },
+        {
+          "value": "ins_portrait",
+          "label": "现代时尚人像（Cc Ins风）：自然姿态与镜头感"
+        },
+        {
+          "value": "anime_illustration",
+          "label": "二次元精细插画（GPT Image 2 Anime）：动漫与轻小说风格"
+        }
+      ]
+    },
+    {
+      "name": "moss_style",
+      "label": "MOSS 二采模型风格",
+      "type": "select",
+      "default": "sft_base",
+      "options": [
+        {
+          "value": "sft_base",
+          "label": "官方 MOSS SFT int8：注重提示词和多主体构图"
+        },
+        {
+          "value": "paxsinica_v3",
+          "label": "Moss-PaxSinica V3 int8：影视写实、国风与人像"
+        },
+        {
+          "value": "refined_realism",
+          "label": "绮真 RefinedRealism v3 int8：真人影视人像与自然皮肤纹理"
+        },
+        {
+          "value": "dirty_realism",
+          "label": "DirtyMoss V2：粗粝纪实人物、街景与自然颗粒"
+        },
+        {
+          "value": "photographic",
+          "label": "自然光学摄影（Moss-Photographic）：风景、外景建筑与自然光人像"
+        },
+        {
+          "value": "moody_cinema",
+          "label": "暗调电影（Moss-Moody-Mix V6）：雨夜、悬疑与强明暗对比"
+        },
+        {
+          "value": "ray_art",
+          "label": "史诗风景与造型艺术（Moss-RayArtshoot v1.2）：大场景概念美术"
+        },
+        {
+          "value": "anime_oneobsession",
+          "label": "OneObsession 2D 动漫：精细二次元画面与动画角色定妆"
+        }
+      ]
+    },
+    {
+      "name": "moss_lora_preset",
+      "label": "MOSS 二采 LoRA 配方",
+      "type": "select",
+      "default": "dual_film_dream",
+      "options": [
+        {
+          "value": "dual_film_dream",
+          "label": "默认双采：狂热梦境 + 复古电影胶片叠搭（推荐）"
+        },
+        {
+          "value": "none",
+          "label": "纯净主模型（不额外叠 LoRA）"
+        },
+        {
+          "value": "guanlan",
+          "label": "国风观澜（KOOK-MOSS-SFT-观澜）：古装和东方山水的画面层次"
+        },
+        {
+          "value": "retro_film",
+          "label": "复古电影胶片（TJFilm Style）：暖调胶片色与电影颗粒"
+        },
+        {
+          "value": "canon_real",
+          "label": "佳能单反写实（canon_moss，触发词 c2n0n）：纪实人像与自然风光"
+        },
+        {
+          "value": "ultra_real",
+          "label": "超现实材质光影（ultra_real_moss_v2）：皮肤纹理、布料材质与光影"
+        },
+        {
+          "value": "feverdream",
+          "label": "狂热梦境（feverdream）：奇幻、梦境与超现实风景"
+        },
+        {
+          "value": "realism_slider",
+          "label": "写实感增强（Realism Slider +1.5）：增强照片真实感"
+        },
+        {
+          "value": "nice_portrait",
+          "label": "柔和清新人像（nicegirls_v2）：自然柔和的女性人像"
+        }
+      ]
+    },
+    {
+      "name": "moss_denoise",
+      "label": "MOSS 二采降噪强度",
+      "description": "较低的值保留更多一采细节，较高的值允许二采作更多调整。",
+      "type": "slider",
+      "min": 0.15,
+      "max": 0.65,
+      "step": 0.02,
+      "default": 0.36
+    },
+    {
+      "name": "upscale_mode",
+      "label": "生成与放大模式",
+      "type": "segmented",
+      "default": "dual_pass",
+      "options": [
+        {
+          "value": "dual_pass",
+          "label": "Krea2+MOSS 极致双采（推荐）"
+        },
+        {
+          "value": "seedvr2_ttp",
+          "label": "双采 + TTP 分块 SeedVR2 极清放大"
+        }
+      ]
+    },
+    {
+      "name": "seed",
+      "label": "随机种子（留空自动随机）",
+      "type": "number",
+      "min": 0,
+      "step": 1,
+      "required": false
+    }
+  ],
+  "primary_actions": [
+    "generate_image"
+  ]
+}

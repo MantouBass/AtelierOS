@@ -1,0 +1,4 @@
+interface:
+  display_name: "全自动 AI 影棚（AI Film Studio）"
+  short_description: "6 道人工闸门：多引擎定妆、OpenBMB/VoxCPM2 48kHz 试音与配音、H3 分镜及交付。"
+  default_prompt: "使用 $ai-film-studio。创作从 Gate ① 开始；Gate ② 通过后将 HANDOFF_TO_EXECUTOR.md 写入项目并停下。默认推荐 WorkBuddy 接管 Gate ③ 起的本地 Stage 5–7；其他具备文件与命令执行权限的 MCP/Skill 客户端可使用相同的 .agents/skills/ CLI。若我提供了交接书，从其下一道闸门开始，逐闸等我验收，不自动关闭 ComfyUI。"

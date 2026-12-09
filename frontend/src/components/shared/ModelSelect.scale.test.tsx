@@ -1,0 +1,21 @@
+import {act,fireEvent,render,screen,waitFor} from '@testing-library/react';
+import {afterEach,expect,it,vi} from 'vitest';
+import ModelSelect from './ModelSelect';
+afterEach(()=>{document.documentElement.style.fontSize='';vi.restoreAllMocks();});
+it('repositions a real portal after application scaling without changing its selection',async()=>{
+ Object.defineProperty(document.documentElement,'clientWidth',{configurable:true,value:960});
+ Object.defineProperty(window,'innerHeight',{configurable:true,value:640});
+ document.documentElement.style.fontSize='16px';
+ const changed=vi.fn();const {container}=render(<ModelSelect value="a" options={['a','b']} ariaLabel="模型选择" onChange={changed}/>);
+ const trigger=screen.getByRole('button',{name:'模型选择'});
+ let bottom=100;
+ vi.spyOn(trigger,'getBoundingClientRect').mockImplementation(()=>({top:50,bottom,left:40,right:300,width:260,height:bottom-50,x:40,y:50,toJSON:()=>({})}));
+ fireEvent.click(trigger);
+ const list=await screen.findByRole('listbox',{name:'模型选择'}),popup=list.parentElement!;
+ expect(container.contains(popup)).toBe(false);expect(popup.style.top).toBe('106px');
+ bottom=160;
+ act(()=>{document.documentElement.style.fontSize='32px';window.dispatchEvent(new Event('script-toolbox-ui-scale'));});
+ await waitFor(()=>expect(popup.style.top).toBe('172px'));
+ expect(parseFloat(popup.style.width)).toBeLessThanOrEqual(936);
+ fireEvent.click(screen.getByRole('option',{name:'b'}));expect(changed).toHaveBeenCalledWith('b');expect(trigger).toHaveFocus();
+});

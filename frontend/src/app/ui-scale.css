@@ -1,0 +1,34 @@
+/* Root-relative UI sizes; browser/DPI zoom remains native. */
+.lucide { flex-shrink:0; width:1.25rem; height:1.25rem; }
+.lucide[width="8"] { width:0.5rem; height:0.5rem; }
+.lucide[width="9"] { width:0.5625rem; height:0.5625rem; }
+.lucide[width="10"] { width:0.625rem; height:0.625rem; }
+.lucide[width="11"] { width:0.6875rem; height:0.6875rem; }
+.lucide[width="12"] { width:0.75rem; height:0.75rem; }
+.lucide[width="13"] { width:0.8125rem; height:0.8125rem; }
+.lucide[width="14"] { width:0.875rem; height:0.875rem; }
+.lucide[width="15"] { width:0.9375rem; height:0.9375rem; }
+.lucide[width="16"] { width:1rem; height:1rem; }
+.lucide[width="17"] { width:1.0625rem; height:1.0625rem; }
+.lucide[width="18"] { width:1.125rem; height:1.125rem; }
+.lucide[width="19"] { width:1.1875rem; height:1.1875rem; }
+.lucide[width="20"] { width:1.25rem; height:1.25rem; }
+.lucide[width="21"] { width:1.3125rem; height:1.3125rem; }
+.lucide[width="22"] { width:1.375rem; height:1.375rem; }
+.lucide[width="23"] { width:1.4375rem; height:1.4375rem; }
+.lucide[width="24"] { width:1.5rem; height:1.5rem; }
+.lucide[width="26"] { width:1.625rem; height:1.625rem; }
+.lucide[width="27"] { width:1.6875rem; height:1.6875rem; }
+.lucide[width="28"] { width:1.75rem; height:1.75rem; }
+.lucide[width="32"] { width:2rem; height:2rem; }
+.lucide[width="34"] { width:2.125rem; height:2.125rem; }
+.lucide[width="40"] { width:2.5rem; height:2.5rem; }
+.lucide[width="48"] { width:3rem; height:3rem; }
+.lucide[width="64"] { width:4rem; height:4rem; }
+
+.text-chrome-sm {font-size:max(.6875rem,11px);}
+.text-body-sm {font-size:max(.8125rem,12px);}
+button,input,select,textarea {line-height:1.4;}
+button.glass-button,button.primary-button {min-height:max(1.75rem,28px);}
+.mantou-provider-dialog {max-height:95dvh;}
+.mantou-provider-dialog .provider-form-scroll {min-height:0;overflow:auto;}

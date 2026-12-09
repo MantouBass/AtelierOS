@@ -1,0 +1,315 @@
+{
+  "contract_version": "1.0.0",
+  "id": "ai-music-studio",
+  "name": "YuE2 全自动 AI 音乐工坊",
+  "version": "1.1.0",
+  "category": "music",
+  "layout_mode": "pipeline",
+  "icon": "music",
+  "description": "纯 ComfyUI 原生 3 闸门 AI 音乐与专辑封面工坊：YuE2 词曲/扒谱翻唱/纯音乐 OST、可编辑 ABC 乐谱、Krea2 二采 1:1 专辑封面、本地 VoxCPM2 48kHz 歌手定声、选轨后 L4 换声与 -14 LUFS FLAC/MP3 母带封装。",
+  "adapter": {
+    "type": "python_cli",
+    "script": "scripts/studio_adapter.py",
+    "python_discovery": [
+      "env:STUDIO_PYTHON",
+      "comfy_portable",
+      "system_python"
+    ],
+    "skill_doc": "SKILL.md",
+    "version_file": "VERSION"
+  },
+  "compute_profiles": [
+    {
+      "id": "local_comfyui",
+      "label": "本机 ComfyUI (YuE2 + Krea2)",
+      "connection_kind": "comfyui",
+      "default": true,
+      "description": "使用本机 ComfyUI 原生 YuE2 节点与 Krea2 二采生成音乐与专辑封面。"
+    },
+    {
+      "id": "remote_comfyui",
+      "label": "局域网 / 远程 ComfyUI 节点",
+      "connection_kind": "comfyui",
+      "default": false,
+      "description": "连接远程 GPU 主机的 ComfyUI 接口（需通过 --comfy-url 指定节点地址）。"
+    }
+  ],
+  "model_roles": [
+    {
+      "id": "director",
+      "label": "词曲制作人模型（闸门 ①：词曲大纲 / 4 维声线画像 / 风格与封面词）",
+      "required": false,
+      "recommended_tier": "frontier",
+      "examples": ["Gemini 4 Neon", "Claude", "GPT-5"]
+    },
+    {
+      "id": "executor",
+      "label": "执行代理模型（闸门 ② 定声 / ③ 试听与母带）",
+      "required": false,
+      "recommended_tier": "economy",
+      "examples": ["DeepSeek", "GPT-5.6", "Qwen"]
+    }
+  ],
+  "inputs": ["audio", "document"],
+  "outputs": ["audio", "image", "document"],
+  "stages": [
+    {
+      "id": "gate1_brief_params",
+      "order": 1,
+      "title": "词曲设定与出曲参数",
+      "subtitle": "原创 / 翻唱 / 纯音乐 OST · 歌词与 4 维声线画像 · Krea2 二采 1:1 封面",
+      "guide_steps": [
+        "① 原创/纯音乐在右侧「导演协助」写词曲后点「采纳并直接保存」再点「编译为可执行配置」；扒谱翻唱请先在下方参数区上传本地参考音频（MP3/WAV/FLAC）",
+        "② 核对独唱 / 双人合唱、创作模式、创造力预设、抽卡数、步数与 1:1 封面开关",
+        "③ 确认参数后进入歌手定声；纯音乐可直接生成。需要先改谱时点「仅生成可编辑 ABC 乐谱」。"
+      ],
+      "stage_group": "creative",
+      "model_role": "director",
+      "approval_required": true,
+      "surfaces": ["document_workbench", "parameter_form"],
+      "controls": [
+        {
+          "name": "mode",
+          "label": "创作模式",
+          "type": "segmented",
+          "default": "text_to_music",
+          "options": [
+            { "value": "text_to_music", "label": "原创写歌" },
+            { "value": "instrumental", "label": "纯音乐 / OST" },
+            { "value": "cover", "label": "参考曲扒谱翻唱" }
+          ]
+        },
+        {
+          "name": "vocal_mode",
+          "label": "演唱形式",
+          "type": "segmented",
+          "default": "solo",
+          "visible_when": {
+            "mode": [
+              "text_to_music",
+              "cover"
+            ]
+          },
+          "options": [
+            {
+              "value": "solo",
+              "label": "独唱（单人声）"
+            },
+            {
+              "value": "duet",
+              "label": "双人合唱（男女/双声部）"
+            }
+          ]
+        },
+        {
+          "name": "reference_audio",
+          "label": "参考音频（扒谱源曲 MP3 / WAV / FLAC）",
+          "type": "file_upload",
+          "kind": "audio",
+          "accept": ["audio"],
+          "upload_action": "bind_reference_audio",
+          "visible_when": { "mode": "cover" },
+          "description": "上传本地原曲用于 SheetSage2 自动扒谱（支持 MP3/WAV/FLAC/M4A/OGG，最大 50MB）；请在此处上传，勿仅拖入右侧 AI 聊天窗",
+          "default": ""
+        },
+        {
+          "name": "preset",
+          "label": "创造力与吐字预设",
+          "type": "segmented",
+          "default": "standard",
+          "options": [
+            { "value": "standard", "label": "Standard（最清晰中文吐字）" },
+            { "value": "creative", "label": "Creative（和声丰富）" },
+            { "value": "wild_off", "label": "Wild Off（自由即兴）" }
+          ]
+        },
+        {
+          "name": "num_seeds",
+          "label": "独立种子抽卡数 (num_seeds)",
+          "type": "segmented",
+          "default": 2,
+          "options": [
+            { "value": 1, "label": "1 轨" },
+            { "value": 2, "label": "2 轨对比（推荐）" },
+            { "value": 3, "label": "3 轨对比" }
+          ]
+        },
+        {
+          "name": "steps",
+          "label": "扩散步数 (steps)",
+          "type": "segmented",
+          "default": 32,
+          "options": [
+            { "value": 32, "label": "32 步（默认）" },
+            { "value": 50, "label": "50 步（精细）" }
+          ]
+        },
+        {
+          "name": "render_cover",
+          "label": "同步生成 Krea2 二采 1:1 专辑封面",
+          "type": "toggle",
+          "default": true
+        }
+      ],
+      "primary_actions": ["validate_project", "approve_gate", "render_music_and_cover", "generate_abc"]
+    },
+    {
+      "id": "gate2_singer_audition",
+      "order": 2,
+      "title": "歌手试音定声 (VoxCPM2 48kHz)",
+      "subtitle": "先听声线，再出曲 · 纯音乐自动跳过",
+      "guide_steps": [
+        "① 独唱为主唱试音；双人合唱可分别选择声部 1 / 主唱与声部 2 / 搭档，用正向声学词生成试音。",
+        "② 分卡试听、拍板，或直接上传本地 WAV/MP3/FLAC、从素材架挑选参考人声；两个槽位各自保存。",
+        "③ 锁定任一声部即可出曲；也可跳过定声，保留 YuE2 原生男女对唱。精确换声在下一步进行。"
+      ],
+      "stage_group": "creative",
+      "model_role": "executor",
+      "approval_required": true,
+      "surfaces": ["audio_deck", "parameter_form", "live_progress"],
+      "controls": [
+        {
+          "name": "singer_slot",
+          "label": "当前试音声部",
+          "type": "segmented",
+          "default": "lead",
+          "visible_when": {
+            "vocal_mode": "duet"
+          },
+          "options": [
+            {
+              "value": "lead",
+              "label": "主唱 / 声部 1（如男声）"
+            },
+            {
+              "value": "co_singer",
+              "label": "合唱搭档 / 声部 2（如女声）"
+            }
+          ]
+        },
+        {"name": "singer_voice_instruct", "label": "歌手声线（正向声学描述）", "type": "textarea", "default": "胸腔共鸣温暖，咬字清晰，尾音舒展"},
+        {"name": "singer_name", "label": "歌手名称", "type": "text", "default": "Singer"},
+        {"name": "singer_audition_takes", "label": "试音轨数", "type": "segmented", "default": 3, "options": [
+          {"value": 1, "label": "1 轨"}, {"value": 2, "label": "2 轨"}, {"value": 3, "label": "3 轨对比"}]},
+        {"name": "singer_sample_text", "label": "试音朗诵词（留空使用默认歌词式朗诵）", "type": "textarea", "default": ""},
+        {
+          "name": "singer_ref_path",
+          "label": "声部 1 / 主唱参考人声",
+          "type": "file_upload",
+          "kind": "audio",
+          "accept": [
+            "audio"
+          ],
+          "upload_action": "bind_singer_voice",
+          "default": "",
+          "description": "支持本地直传 WAV/MP3/FLAC 或从素材架挑选。绑定后锁定主唱。"
+        },
+        {
+          "name": "co_singer_ref_path",
+          "label": "声部 2 / 合唱搭档参考人声",
+          "type": "file_upload",
+          "kind": "audio",
+          "accept": [
+            "audio"
+          ],
+          "upload_action": "bind_co_singer_voice",
+          "default": "",
+          "description": "支持本地直传 WAV/MP3/FLAC 或从素材架挑选。绑定后锁定搭档。",
+          "visible_when": {
+            "vocal_mode": "duet"
+          }
+        }
+      ],
+      "primary_actions": ["audition_singer", "render_music_and_cover", "skip_singer"]
+    },
+    {
+      "id": "gate3_audition_master",
+      "order": 3,
+      "title": "试听选轨 · L4 换声 · 母带封装",
+      "subtitle": "多 Seed 波形对比 · librosa 声学质检 · L4 唱歌换声 · -14 LUFS FLAC/MP3 封装",
+      "guide_steps": [
+        "① 在试听台对比各 Seed 成曲与 1:1 封面，点「选定此轨」",
+        "② 可选：上传目标参考或使用已锁歌手；双人合唱可按音高换两部、仅换高/低部或统一换声。",
+        "③ 按选定的 LUFS 封装母带，导出成曲（自动进素材架供影视工坊当 BGM）"
+      ],
+      "stage_group": "execution",
+      "model_role": "executor",
+      "approval_required": true,
+      "surfaces": ["audio_deck", "image_gallery", "parameter_form", "live_progress"],
+      "controls": [
+        {
+          "name": "target_lufs",
+          "label": "母带响度标准 (LUFS)",
+          "type": "segmented",
+          "default": -14.0,
+          "options": [
+            { "value": -14.0, "label": "-14 LUFS（流媒体标准）" },
+            { "value": -16.0, "label": "-16 LUFS（影视配乐留余量）" }
+          ]
+        },
+        {
+          "name": "voice_ref_path",
+          "label": "L4 主目标参考人声",
+          "type": "file_upload",
+          "kind": "audio",
+          "accept": [
+            "audio"
+          ],
+          "upload_action": "bind_voice_ref",
+          "default": "",
+          "description": "支持本地直传 WAV/MP3/FLAC 或从素材架挑选。不改变试音锁定。"
+        },
+        {
+          "name": "co_voice_ref_path",
+          "label": "L4 搭档目标参考人声",
+          "type": "file_upload",
+          "kind": "audio",
+          "accept": [
+            "audio"
+          ],
+          "upload_action": "bind_co_voice_ref",
+          "default": "",
+          "description": "支持本地直传 WAV/MP3/FLAC 或从素材架挑选。双声部换声时与主参考配对。",
+          "visible_when": {
+            "vocal_mode": "duet"
+          }
+        },
+        {
+          "name": "swap_target",
+          "label": "L4 换声范围",
+          "type": "segmented",
+          "default": "duet_both",
+          "visible_when": {
+            "vocal_mode": "duet"
+          },
+          "options": [
+            {
+              "value": "duet_both",
+              "label": "男女双声部同时换声（按音高自动分轨）"
+            },
+            {
+              "value": "low_register",
+              "label": "仅换低音部（男声），保留高音部"
+            },
+            {
+              "value": "high_register",
+              "label": "仅换高音部（女声），保留低音部"
+            },
+            {
+              "value": "all",
+              "label": "全曲统一换为单人声"
+            }
+          ]
+        },
+        {"name": "vc_shift", "label": "换声音区（半音）", "type": "segmented", "default": "auto", "options": [
+          {"value": "auto", "label": "按基频自动"}, {"value": "0", "label": "原调"},
+          {"value": "12", "label": "升八度"}, {"value": "-12", "label": "降八度"}]},
+        {"name": "vc_reverb", "label": "人声混响空间", "type": "segmented", "default": "rock", "options": [
+          {"value": "rock", "label": "摇滚"}, {"value": "dry", "label": "干声"},
+          {"value": "epic", "label": "史诗"}, {"value": "hall", "label": "大厅"}]
+        }
+      ],
+      "primary_actions": ["swap_voice", "master_audio"]
+    }
+  ]
+}

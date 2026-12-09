@@ -1,0 +1,194 @@
+{
+  "contract_version": "1.0.0",
+  "id": "voxcpm2-voice-studio",
+  "name": "VoxCPM2 48kHz 声优与配音工坊",
+  "version": "1.0.0",
+  "category": "audio",
+  "layout_mode": "workbench",
+  "icon": "audio",
+  "description": "使用本地 VoxCPM2 48kHz 捏声，支持三选一试音与声优归档，以及按中文表演指令合成可控克隆配音。音频输出至 ComfyUI/output/AI_Voice_Studio/。",
+  "guide_steps": [
+    "选择声优捏声，填写角色代号、正向音色描述和试音样句，再生成试听。",
+    "在音频面板比较试音，选定一轨作为主母带，并按声优代号归档供后续复用。",
+    "切换到可控克隆配音，填写正文，选用上传的参考音频、已归档声优或当前主母带，并按需填写中文表演指令。",
+    "生成后试听成品，在素材架查看音频，或前往 ComfyUI/output/AI_Voice_Studio/ 查找导出文件。"
+  ],
+  "adapter": {
+    "type": "python_cli",
+    "script": "scripts/studio_adapter.py",
+    "python_discovery": ["env:STUDIO_PYTHON", "comfy_portable", "system_python"],
+    "skill_doc": "SKILL.md",
+    "guide_doc": "GUIDE.md",
+    "version_file": "VERSION"
+  },
+  "compute_profiles": [
+    {
+      "id": "local_comfyui",
+      "label": "本机 GPU · OpenBMB/VoxCPM2 48kHz",
+      "connection_kind": "comfyui",
+      "default": true,
+      "description": "使用本地 VoxCPM2 模型与可选 ComfyUI /free 显存调度。"
+    }
+  ],
+  "model_roles": [
+    {
+      "id": "director",
+      "label": "台词与音色提示词助手（可选）",
+      "required": false
+    }
+  ],
+  "inputs": ["audio", "document"],
+  "outputs": ["audio"],
+  "stages": [],
+  "surfaces": ["parameter_form", "audio_deck", "live_progress", "artifact_shelf"],
+  "controls": [
+    {
+      "name": "mode",
+      "type": "segmented",
+      "label": "工作模式",
+      "default": "design",
+      "options": [
+        { "value": "design", "label": "① 声优捏声 / 3选1试音" },
+        { "value": "clone", "label": "② 可控克隆配音" }
+      ]
+    },
+    {
+      "name": "voice_name",
+      "type": "text",
+      "label": "声优/角色代号",
+      "default": "narrator_01",
+      "visible_when": { "mode": "design" }
+    },
+    {
+      "name": "voice_role",
+      "type": "segmented",
+      "label": "声音用途",
+      "default": "narrator",
+      "options": [
+        { "value": "narrator", "label": "旁白" },
+        { "value": "character", "label": "角色" }
+      ],
+      "visible_when": { "mode": "design" }
+    },
+    {
+      "name": "gender",
+      "type": "segmented",
+      "label": "声线性别",
+      "default": "male",
+      "options": [
+        { "value": "male", "label": "男声" },
+        { "value": "female", "label": "女声" },
+        { "value": "neutral", "label": "中性" }
+      ],
+      "visible_when": { "mode": "design" }
+    },
+    {
+      "name": "age_group",
+      "type": "select",
+      "label": "声线年龄段",
+      "default": "adult",
+      "options": [
+        { "value": "child", "label": "儿童" },
+        { "value": "young", "label": "青年" },
+        { "value": "adult", "label": "成年" },
+        { "value": "middle", "label": "中年" },
+        { "value": "elder", "label": "老年" }
+      ],
+      "visible_when": { "mode": "design" }
+    },
+    {
+      "name": "voice_instruct",
+      "type": "textarea",
+      "label": "纯正向声学音色描述",
+      "default": "沉稳浑厚的成年男声，中低频共鸣清晰，吐字饱满，语速平实稳健",
+      "visible_when": { "mode": "design" }
+    },
+    {
+      "name": "sample_text",
+      "type": "textarea",
+      "label": "试音样句",
+      "default": "今晚的风有点冷，但远处那盏灯一直亮着，我们走过去看看吧。",
+      "visible_when": { "mode": "design" }
+    },
+    {
+      "name": "audition_takes",
+      "type": "segmented",
+      "label": "试音轨数",
+      "default": "3",
+      "options": [
+        { "value": "3", "label": "3选1试音池" },
+        { "value": "1", "label": "单轨快出" }
+      ],
+      "visible_when": { "mode": "design" }
+    },
+    {
+      "name": "speech_text",
+      "type": "textarea",
+      "label": "配音台词 / 旁白正文",
+      "default": "",
+      "visible_when": { "mode": "clone" }
+    },
+    {
+      "name": "reference_audio",
+      "type": "file_upload",
+      "kind": "audio",
+      "label": "参考声优音频（可选，留空用当前主母带）",
+      "default": "",
+      "visible_when": { "mode": "clone" }
+    },
+    {
+      "name": "cast_voice",
+      "type": "text",
+      "label": "已归档声优代号（可选）",
+      "default": "",
+      "visible_when": { "mode": "clone" }
+    },
+    {
+      "name": "prosody_instruct",
+      "type": "text",
+      "label": "中文表演指令（可选）",
+      "default": "语气自然克制，咬字清晰，尾音轻收",
+      "visible_when": { "mode": "clone" }
+    },
+    {
+      "name": "intensity",
+      "type": "segmented",
+      "label": "表演烈度",
+      "default": "dramatic",
+      "options": [
+        { "value": "calm", "label": "平静(±25%)" },
+        { "value": "dramatic", "label": "戏剧(-32%~+48%)" },
+        { "value": "climax", "label": "高潮(-32%~+85%)" }
+      ],
+      "visible_when": { "mode": "clone" }
+    },
+    {
+      "name": "cfg_value",
+      "type": "slider",
+      "label": "引导强度（CFG）",
+      "min": 1.5,
+      "max": 4.0,
+      "step": 0.1,
+      "default": 2.5,
+      "visible_when": { "mode": "clone" }
+    },
+    {
+      "name": "inference_timesteps",
+      "type": "slider",
+      "label": "推理步数",
+      "min": 10,
+      "max": 25,
+      "step": 1,
+      "default": 15,
+      "visible_when": { "mode": "clone" }
+    },
+    {
+      "name": "seed",
+      "type": "number",
+      "label": "随机种子（留空自动随机）",
+      "min": 0,
+      "step": 1
+    }
+  ],
+  "primary_actions": ["generate_audio"]
+}

@@ -1,0 +1,49 @@
+{
+    "common": {
+        "offlineBannerText": "网络已断开 — 重新连接后可继续操作"
+    },
+    "nav": {
+        "mainNavAria": "主导航"
+    },
+    "settings": {
+        "title": "设置",
+        "language": "语言",
+        "languageDesc": "选择界面语言",
+        "theme": "主题",
+        "themeDesc": "选择界面配色方案",
+        "themeDeepViolet": "暗黑像素卡带（默认）",
+        "themeDeepVioletDesc": "16-bit 午夜暗底 · 复古金强调",
+        "themeStudioDark": "Studio 深色",
+        "themeStudioDarkDesc": "黑灰 · 玫红",
+        "themeAtelierDark": "暖石墨暗色",
+        "themeAtelierDarkDesc": "暖石墨 · teal",
+        "themeAtelierLight": "暖陶白亮色",
+        "themeAtelierLightDesc": "暖陶白 · teal",
+        "themeAuroraPulse": "极光脉冲",
+        "themeAuroraPulseDesc": "玻璃拟态 · 极光渐变 · 高动效",
+        "chinese": "中文",
+        "english": "English",
+        "secGeneralTitle": "语言、主题与动效",
+        "motionLabel": "动效",
+        "motionHint": "关闭后将降低过渡动画，并尊重系统的减少动态偏好。",
+        "motionOn": "已启用过渡动效",
+        "motionReduced": "已降低动效",
+        "motionSub": "包含面板进出、签名动效等",
+        "motionToggleAria": "界面动效开关",
+        "aboutBackendApi": "后端 API",
+        "secAboutTitle": "版本信息与系统状态",
+        "aboutTagline": "热插拔 AI 创作工坊宿主机 · 由 Next.js + FastAPI 驱动，集成 ComfyUI 本地工作流（AI 影棚 / YuE2 音乐工坊 / Krea2 极清出图）与外部 AI 助手。",
+        "ffmpegChecking": "检测中…",
+        "ffmpegAvailable": "已检测 · 可用",
+        "ffmpegMissing": "未检测到",
+        "ffmpegUnknown": "无法获取（后端离线？）",
+        "recheck": "重新检测",
+        "eyebrowGeneral": "通用与主题",
+        "eyebrowApikeys": "API供应商",
+        "eyebrowAbout": "关于",
+        "tabGeneral": "通用",
+        "tabsAria": "设置分类",
+        "offlineTitle": "当前处于离线模式",
+        "offlineBody": "未检测到网络连接。已缓存的资产仍可浏览，生成与导出将在恢复网络后执行。"
+    }
+}

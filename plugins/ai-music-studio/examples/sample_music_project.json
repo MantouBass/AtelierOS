@@ -1,0 +1,42 @@
+{
+  "project_id": "demo_river_moon",
+  "title": "江月旧游",
+  "mode": "text_to_music",
+  "ckpt_name": "yue2_3b_bf16.safetensors",
+  "preset": "creative",
+  "num_seeds": 2,
+  "batch_size": 1,
+  "loras": [
+    {
+      "name": "yue2-folk-troubadour",
+      "ar_scale": 0.22,
+      "nar_scale": 0.28
+    }
+  ],
+  "abc_planning": true,
+  "abc_mode": "full",
+  "max_duration": 260.0,
+  "steps": 32,
+  "sampler_name": "dpm_2",
+  "scheduler": "sgm_uniform",
+  "nar_cfg": 1.0,
+  "tiled_vae": false,
+  "style": "Neo-Chinese poetic folk-rock ballad sung in Mandarin by a weathered smoky baritone male vocal with intimate near-mic storytelling verses and raw emotional chest-voice belting in the chorus. Opens with sparse guqin harmonics and bamboo xiao flute over soft night rain; verses remain intimate over fingerpicked acoustic guitar; pre-chorus builds with plucked pipa and fretless bass; chorus swells into sweeping orchestral strings, post-rock electric guitars and deep drums. Melancholic yet uplifting, wide cinematic studio mix, G minor resolving to B-flat major, 78 BPM",
+  "lyrics": "[Intro]\n\n[Verse 1]\n一叶孤舟系在 杨柳岸边\n旧酒未温 露水已凉衣袖\n远山剪影沉入 漫漫清秋\n故人身影只剩 芦花守候\n\n[Pre-Chorus]\n细雨打在乌篷 轻叩旧梦\n问江水东流 谁肯为我停留\n\n[Chorus]\n举杯敬明月 再赴少年游\n长风吹散千年 未解的愁\n山海虽远 仍有灯火在岸头\n纵使相逢白首 诗心依旧\n\n[Instrumental Break]\n\n[Verse 2]\n青石桥边听见 远寺钟声\n竹杖芒鞋走过 几重烟雨\n你曾写下的词 成了渡口\n一篙撑开雾色 不问归期\n\n[Chorus]\n举杯敬明月 再赴少年游\n长风吹散千年 未解的愁\n山海虽远 仍有灯火在岸头\n纵使相逢白首 诗心依旧\n\n[Outro]",
+  "metadata": {
+    "title": "江月旧游",
+    "artist": "YuE2 Music Studio",
+    "album": "江月旧游 - Single"
+  },
+  "cover_art": {
+    "enabled": true,
+    "backend": "krea2",
+    "krea2_mode": "two_pass",
+    "style": "landscape_art",
+    "lora_preset": "guofeng_classic,epic_cinematic_light",
+    "resolution": "1080p",
+    "aspect": "1:1",
+    "save_as": "album_cover.png",
+    "prompt": "Square cinematic fine-art painting of a solitary dark wooden canopy boat drifting across a misty autumn river under a luminous golden-silver full moon, pale white reeds along the riverbank, faint warm lantern glow inside the boat, poetic neo-Chinese ink-and-oil atmosphere, rich chiaroscuro lighting, shallow depth of field, completely clean unobstructed artwork with no text, no letters, no watermark."
+  }
+}

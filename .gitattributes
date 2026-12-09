@@ -1,0 +1,5 @@
+# Preserve imported skill bytes so recorded source hashes survive a Windows checkout.
+config/assistant_skills/qwen-image-2.1/** -text
+config/assistant_skills/krea2-prompt-suite/** -text
+config/assistant_skills/h3-prompt-writing/** -text
+config/yaoguang_skills/** -text

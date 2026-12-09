@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AtelierOS（工坊台）操作手册</title>
+  <style>
+    :root { color-scheme: light dark }
+    body { max-width: 46rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.7 system-ui, sans-serif }
+  </style>
+</head>
+<body>
+<main>
+  <h1>AtelierOS（工坊台）操作手册</h1>
+  <h2>启动</h2>
+  <p>双击「打开 AtelierOS.cmd」（或桌面版 <code>AtelierOS.exe</code>）。服务就绪后会在浏览器打开工坊首页。使用完毕可运行「关闭 AtelierOS.cmd」。</p>
+  <h2>工坊与 ComfyUI</h2>
+  <p>工坊支持的创作插件包括 <code>ai-film-studio</code>、<code>ai-music-studio</code>、<code>krea2-image-lab</code>、<code>moss-image-lab</code>、<code>qwen21-image-lab</code>、<code>krea2-moss-dual-lab</code> 和 <code>voxcpm2-voice-studio</code>。</p>
+  <ol>
+    <li>前往「设置 → API 供应商」，添加所需的在线 API 或本地 ComfyUI 连接。</li>
+    <li>在「工坊中心」点「挂载本地目录」，选择含 Studio 插件清单的目录。确认目录可信后，勾选信任并挂载。</li>
+    <li>打开插件，按体检提示选择连接，在插件内选择项目或工作台。具体操作见插件指引。</li>
+  </ol>
+  <h2>资产</h2>
+  <p>在插件工作台打开「素材架」，可浏览已挂载插件公开的素材，也可在填写素材参数时从架中选取。要查看本机的生成文件，点工坊顶栏的「打开目录」。</p>
+  <h2>内置导演与写词 Agent</h2>
+  <p>先在「设置 → API 供应商」配置大语言模型（LLM）供应商，并将连接绑定到对应工坊。在插件工作台打开「导演协助」或「AI 写词」，与 Agent 一起修改剧本或分镜提示词。</p>
+  <p>使用「发给 Agent」发送待修改的内容。需要补充上下文时，可拖入参考图或文档，也可选择本地文件夹。</p>
+  <h2>检查运行状态</h2>
+  <p>在「启动」检查后台与本机 ComfyUI 的连接状态，或在「设置 → 关于」查看最近一次后端连接检查的结果。插件操作失败时，查看当前工坊的任务进度和体检结果。</p>
+</main>
+</body>
+</html>

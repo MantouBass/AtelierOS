@@ -1,0 +1,15 @@
+{
+  "title": "雨后还伞 · 人工三镜范本",
+  "source": "人工编写，用于核对操作流程，不代表真实模型输出",
+  "story": "雨停了，小禾在门口捡到一把伞。她把伞递给返回的老人。老人笑着道谢。",
+  "proposal": {
+    "characters": [{"name": "小禾", "description": "女孩，浅色外套。人工范本。"}, {"name": "老人", "description": "白发老人，灰色外衣。人工范本。"}],
+    "scenes": [{"name": "雨后门口", "description": "屋檐仍在滴水，门前地面湿润。人工范本。"}],
+    "props": [{"name": "黑伞", "description": "一把收起的黑色长柄伞。人工范本。"}],
+    "frames": [
+      {"scene": "雨后门口", "characters": ["小禾"], "props": ["黑伞"], "action": "【人工范本】小禾在门口发现黑伞，弯腰捡起。", "duration": 3, "shot_size": "中景", "camera_angle": "平视", "camera_movement": "固定", "dialogue": "", "speaker": "", "image_prompt": "雨后屋檐下，小禾弯腰捡起湿地上的黑伞，中景，柔和天光。", "video_prompt": "固定中景，小禾弯腰拾起黑伞，屋檐水滴落地。"},
+      {"scene": "雨后门口", "characters": ["小禾", "老人"], "props": ["黑伞"], "action": "【人工范本】老人返回寻找，小禾把伞递给他。", "duration": 4, "shot_size": "中景", "camera_angle": "平视", "camera_movement": "缓慢推近", "dialogue": "是您的伞吗？", "speaker": "小禾", "image_prompt": "雨后门口，小禾把黑伞递给白发老人，两人中景。", "video_prompt": "缓慢推近，小禾递出黑伞，老人伸手接过。"},
+      {"scene": "雨后门口", "characters": ["老人"], "props": ["黑伞"], "action": "【人工范本】老人握住黑伞，微笑点头致谢。", "duration": 3, "shot_size": "近景", "camera_angle": "平视", "camera_movement": "固定", "dialogue": "谢谢你。", "speaker": "老人", "image_prompt": "白发老人握住黑伞微笑，近景，柔和天光。", "video_prompt": "固定近景，老人微笑点头，轻声说谢谢你。"}
+    ]
+  }
+}

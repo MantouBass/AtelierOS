@@ -1,0 +1,49 @@
+{
+    "common": {
+        "offlineBannerText": "You're offline — you can continue once reconnected"
+    },
+    "nav": {
+        "mainNavAria": "Main navigation"
+    },
+    "settings": {
+        "title": "Settings",
+        "language": "Language",
+        "languageDesc": "Choose interface language",
+        "theme": "Theme",
+        "themeDesc": "Choose interface color scheme",
+        "themeDeepViolet": "Dark Pixel Cartridge (default)",
+        "themeDeepVioletDesc": "16-bit midnight palette · retro gold accent",
+        "themeStudioDark": "Studio Dark",
+        "themeStudioDarkDesc": "Graphite black · rose",
+        "themeAtelierDark": "Warm Graphite",
+        "themeAtelierDarkDesc": "Warm graphite · teal",
+        "themeAtelierLight": "Warm Clay",
+        "themeAtelierLightDesc": "Warm clay · teal",
+        "themeAuroraPulse": "Aurora Pulse",
+        "themeAuroraPulseDesc": "Glassmorphism · aurora gradient · motion-rich",
+        "chinese": "中文",
+        "english": "English",
+        "secGeneralTitle": "Language, theme & motion",
+        "motionLabel": "Motion",
+        "motionHint": "When off, transitions are reduced and the system's reduce-motion preference is respected.",
+        "motionOn": "Transitions enabled",
+        "motionReduced": "Motion reduced",
+        "motionSub": "Includes panel transitions, signature animations, etc.",
+        "motionToggleAria": "Interface motion toggle",
+        "aboutBackendApi": "Backend API",
+        "secAboutTitle": "Version & system status",
+        "aboutTagline": "Hot-pluggable AI creation studio host · powered by Next.js + FastAPI, integrating local ComfyUI workflows (AI Film Studio / YuE2 Music Studio / Krea2 Image Lab) and external AI assistants.",
+        "ffmpegChecking": "Checking…",
+        "ffmpegAvailable": "Detected · available",
+        "ffmpegMissing": "Not detected",
+        "ffmpegUnknown": "Unavailable (backend offline?)",
+        "recheck": "Re-check",
+        "eyebrowGeneral": "General & theme",
+        "eyebrowApikeys": "API Providers",
+        "eyebrowAbout": "About",
+        "tabGeneral": "General",
+        "tabsAria": "Settings categories",
+        "offlineTitle": "Currently offline",
+        "offlineBody": "No network connection detected. Cached assets remain browsable; generation and export will run once the network is restored."
+    }
+}

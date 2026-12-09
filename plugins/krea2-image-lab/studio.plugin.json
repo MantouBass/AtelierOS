@@ -1,0 +1,146 @@
+{
+  "contract_version": "1.0.0",
+  "id": "krea2-image-lab",
+  "name": "Krea2 极清出图实验室",
+  "version": "1.0.0",
+  "category": "image",
+  "layout_mode": "workbench",
+  "icon": "image",
+  "description": "独立无闸门 Krea 2 双采极清生图工作台：10 套 Krea2 主模型 + 10 套人像/国风/四视图/电影光影 LoRA + 原生默认二采 / 可选 USD 极清放大，成品自动进全局素材架供影棚与视频插件直接选用。",
+  "guide_steps": [
+    "① 在左侧填写画面提示词（也可在「绑定」配置文本 API 后点「AI 助手 / AI 写词」直接扩写、中译英或附图反推并一键回填）",
+    "② 选好 Krea2 主模型、LoRA 配方、画幅与清晰度模式，点「立即生成 Krea2 图片」直连 ComfyUI 出图",
+    "③ 成图默认保存在 ComfyUI/output/AI_Image_Lab/krea2/（点顶栏「打开目录」直达）并自动同步至全局「素材架」"
+  ],
+  "adapter": {
+    "type": "python_cli",
+    "script": "scripts/studio_adapter.py",
+    "python_discovery": [
+      "env:STUDIO_PYTHON",
+      "comfy_portable",
+      "system_python"
+    ],
+    "skill_doc": "SKILL.md",
+    "version_file": "VERSION"
+  },
+  "compute_profiles": [
+    {
+      "id": "local_comfyui",
+      "label": "本机 ComfyUI (Krea2)",
+      "connection_kind": "comfyui",
+      "default": true,
+      "description": "使用本机 ComfyUI 的 Krea2 双采极清工作流。"
+    },
+    {
+      "id": "remote_comfyui",
+      "label": "局域网 / 远程 ComfyUI 节点",
+      "connection_kind": "comfyui",
+      "default": false,
+      "description": "连接远程 GPU 主机的 ComfyUI 接口。"
+    }
+  ],
+  "model_roles": [
+    {
+      "id": "director",
+      "label": "提示词润色模型（可选）",
+      "required": false,
+      "recommended_tier": "economy",
+      "examples": ["DeepSeek", "GPT-5.6", "Gemini 4 Neon"]
+    }
+  ],
+  "inputs": ["document"],
+  "outputs": ["image"],
+  "surfaces": [
+    "parameter_form",
+    "image_gallery",
+    "live_progress",
+    "artifact_shelf"
+  ],
+  "controls": [
+    {
+      "name": "prompt",
+      "label": "画面提示词 (Prompt)",
+      "description": "支持英文或中英混合描述主体、构图、光线与材质细节；纯视觉出图默认无文字水印。",
+      "type": "textarea",
+      "required": true,
+      "default": ""
+    },
+    {
+      "name": "negative_prompt",
+      "label": "负向提示词（可选）",
+      "description": "可选排除项，例如文字、水印、畸形手指等。",
+      "type": "text",
+      "required": false,
+      "default": ""
+    },
+    {
+      "name": "style",
+      "label": "Krea2 主模型风格",
+      "type": "select",
+      "default": "cinematic_director",
+      "options": [
+        { "value": "cinematic_director", "label": "电影导演构图 (serendipity_v30 · 默认)" },
+        { "value": "asian_portrait", "label": "东亚写实人物 (intorealismAsian_v1)" },
+        { "value": "raw_film_skin", "label": "RAW 胶片毛孔质感 (moodyKrea2Mix_v8)" },
+        { "value": "natural_camera", "label": "日常真实相机 (Softrealism_v10)" },
+        { "value": "beauty_aesthetic", "label": "真实唯美高清 (AingmixKrea2Kroma_v10)" },
+        { "value": "landscape_art", "label": "史诗风景概念艺术 (rayArtshoot_v5)" },
+        { "value": "minimal_realism", "label": "纯粹极简写实 (kWALUAN_v08)" },
+        { "value": "photo_flex", "label": "通用高兼容写实 (intorealismKrea2_v40)" },
+        { "value": "semi_anime", "label": "半写实动漫质感 (kALUAN_v03)" },
+        { "value": "anime_genesis", "label": "纯 2D 动漫插画 (seeKrea2_genesis_v2)" }
+      ]
+    },
+    {
+      "name": "lora_preset",
+      "label": "Krea2 LoRA 配方",
+      "type": "select",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "不叠 LoRA（纯净主模型）" },
+        { "value": "epic_cinematic_light", "label": "史诗电影柔光 (MJ 影视柔光)" },
+        { "value": "guofeng_classic", "label": "古韵国风优化" },
+        { "value": "quad_view", "label": "角色四视图定妆 (QuadView)" },
+        { "value": "asian_hina_portrait", "label": "亚洲精细人像 (Hina v4)" },
+        { "value": "mj_color_filter", "label": "高级电影色彩滤镜" },
+        { "value": "fantasy_realism", "label": "真实幻想 (0.55 不锁脸)" },
+        { "value": "charm_style", "label": "风情唯美氛围" },
+        { "value": "ins_portrait", "label": "现代时尚人像 (Ins 风)" },
+        { "value": "anime_illustration", "label": "二次元精细插画" }
+      ]
+    },
+    {
+      "name": "aspect",
+      "label": "画面比例",
+      "type": "segmented",
+      "default": "16:9",
+      "options": [
+        { "value": "16:9", "label": "16:9 横屏" },
+        { "value": "9:16", "label": "9:16 竖屏" },
+        { "value": "1:1", "label": "1:1 方形" },
+        { "value": "3:4", "label": "3:4 海报" },
+        { "value": "4:3", "label": "4:3 经典" }
+      ]
+    },
+    {
+      "name": "krea2_mode",
+      "label": "清晰度模式",
+      "type": "segmented",
+      "default": "two_pass",
+      "options": [
+        { "value": "two_pass", "label": "默认二采（快/稳）" },
+        { "value": "usd_upscale", "label": "二采 + USD 极清放大" }
+      ]
+    },
+    {
+      "name": "seed",
+      "label": "随机种子（留空自动随机）",
+      "type": "number",
+      "min": 0,
+      "step": 1
+    }
+  ],
+  "primary_actions": [
+    "generate_image"
+  ]
+}

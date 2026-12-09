@@ -1,0 +1,12 @@
+{
+  "retired_builtins": [
+    "h3",
+    "krea2",
+    "qwen21",
+    "qwen21-angle",
+    "qwen21-edit",
+    "qwen21-hires",
+    "qwen21-outpaint",
+    "t8-indextts25"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "source": "scripts/generate_brand_icons.py",
+  "canvas_size": [
+    1024,
+    1024
+  ],
+  "png_size": [
+    512,
+    512
+  ],
+  "ico_sizes": [
+    [
+      16,
+      16
+    ],
+    [
+      24,
+      24
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      48,
+      48
+    ],
+    [
+      64,
+      64
+    ],
+    [
+      128,
+      128
+    ],
+    [
+      256,
+      256
+    ]
+  ],
+  "files": {
+    "app-icon.png": "f6de735b356b8fcf6c2cc2673e74b735f8837f964e0f3315c5798b3f648bc39e",
+    "app-icon.ico": "513cc52874034b3a670b533dce21fff54b520a0b378dc8d3c99dfef38f75bebf"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "frontend",
+  "version": "0.5.0",
+  "private": true,
+  "scripts": {
+    "dev": "node ./scripts/run-next-dev.mjs",
+    "build": "node ./scripts/lint-with-baseline.mjs && node ./scripts/run-next-build.mjs",
+    "start": "next start",
+    "lint": "node ./scripts/lint-with-baseline.mjs",
+    "typecheck": "node ./scripts/typecheck.mjs",
+    "test": "node ./scripts/run-vitest.mjs",
+    "test:ui": "node ./scripts/run-vitest.mjs --config vitest.ui.config.mts",
+    "test:all": "npm run test && npm run test:ui",
+    "check:colors": "node ./scripts/check-no-hardcoded-colors.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.11.1",
+    "axios": "^1.20.0",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.554.0",
+    "next": "^15.5.24",
+    "next-intl": "^4.9.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@types/node": "^20",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^8",
+    "eslint-config-next": "^15.5.24",
+    "happy-dom": "^20.8.9",
+    "jsdom": "^27.0.1",
+    "postcss": "8.5.26",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^5",
+    "vite": "^7.3.7",
+    "vitest": "^4.1.11"
+  },
+  "overrides": {
+    "glob": "^10.5.0",
+    "postcss": "8.5.26",
+    "postcss-selector-parser": "^7.1.7"
+  }
+}

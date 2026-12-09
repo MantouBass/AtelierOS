@@ -1,0 +1,12 @@
+{
+  "comfy_root": "",
+  "python_exe": "",
+  "ffmpeg_exe": "",
+  "ffprobe_exe": "",
+  "default_host": "127.0.0.1",
+  "default_port": 8188,
+  "default_yue2_checkpoint": "yue2_3b_bf16.safetensors",
+  "default_sheetsage_encoder": "sheetsage2_bf16.safetensors",
+  "default_cover_backend": "krea2",
+  "studio_output_root": "AI_Music_Studio"
+}

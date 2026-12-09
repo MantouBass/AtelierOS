@@ -1,0 +1,231 @@
+{
+  "contract_version": "1.0.0",
+  "id": "moss-image-lab",
+  "name": "MOSS-Image-Spectrum 出图实验室",
+  "version": "1.0.0",
+  "category": "image",
+  "layout_mode": "workbench",
+  "icon": "image",
+  "description": "独立 ComfyUI 文生图工作台，提供 10 套 MOSS-Image-Spectrum 风格、8 套 LoRA 选项与 1080p、2K、4K 分辨率，成图自动同步至全局素材架。",
+  "guide_steps": [
+    "① 填写画面提示词，按需填写负向提示词，或绑定可选的提示词润色模型。",
+    "② 选择 MOSS 风格、LoRA、画幅和分辨率，点击「立即生成 MOSS 图片」。",
+    "③ 在画廊查看成图或换种子再抽。图片保存到 ComfyUI/output/AI_Image_Lab/moss/，并同步至全局「素材架」。"
+  ],
+  "adapter": {
+    "type": "python_cli",
+    "script": "scripts/studio_adapter.py",
+    "python_discovery": [
+      "env:STUDIO_PYTHON",
+      "comfy_portable",
+      "system_python"
+    ],
+    "skill_doc": "SKILL.md",
+    "version_file": "VERSION"
+  },
+  "compute_profiles": [
+    {
+      "id": "local_comfyui",
+      "label": "本机 ComfyUI（MOSS）",
+      "connection_kind": "comfyui",
+      "default": true,
+      "description": "使用本机 ComfyUI 的 MOSS-Image-Spectrum 工作流。"
+    },
+    {
+      "id": "remote_comfyui",
+      "label": "局域网或远程 ComfyUI",
+      "connection_kind": "comfyui",
+      "default": false,
+      "description": "连接已配置 MOSS 工作流的远程 ComfyUI 节点。"
+    }
+  ],
+  "model_roles": [
+    {
+      "id": "director",
+      "label": "提示词润色模型（可选）",
+      "required": false,
+      "recommended_tier": "economy",
+      "examples": [
+        "DeepSeek",
+        "GPT-5.6",
+        "Gemini 4 Neon"
+      ]
+    }
+  ],
+  "inputs": [
+    "document"
+  ],
+  "outputs": [
+    "image"
+  ],
+  "surfaces": [
+    "parameter_form",
+    "image_gallery",
+    "live_progress",
+    "artifact_shelf"
+  ],
+  "controls": [
+    {
+      "name": "prompt",
+      "label": "画面提示词 (Prompt)",
+      "description": "描述主体、构图、环境、光线和材质。",
+      "type": "textarea",
+      "required": true,
+      "default": ""
+    },
+    {
+      "name": "negative_prompt",
+      "label": "负向提示词（可选）",
+      "description": "按需排除水印、文字、边框等画面元素。",
+      "type": "text",
+      "required": false,
+      "default": ""
+    },
+    {
+      "name": "style",
+      "label": "MOSS 主模型风格",
+      "type": "select",
+      "default": "paxsinica_v3",
+      "options": [
+        {
+          "value": "paxsinica_v3",
+          "label": "默认推荐（MOSS-Image-Spectrum 原配）：Moss-PaxSinica V3 int8 + Spectrum 25步加速，影视质感/人像/国风与写实兼优"
+        },
+        {
+          "value": "sft_guanlan",
+          "label": "官方 SFT + 观澜 LoRA（Spectrum 25步加速）：高提示词/四视图布局服从度，国风与影视定妆通用"
+        },
+        {
+          "value": "sft_base",
+          "label": "官方纯净 MOSS SFT int8（无 LoRA，Spectrum 25步）：严格忠实提示词与多主体构图"
+        },
+        {
+          "value": "refined_realism",
+          "label": "绮真 RefinedRealism v3 int8（Spectrum 25步）：真人影视写实人像与自然皮肤纹理"
+        },
+        {
+          "value": "dirty_realism",
+          "label": "DirtyMoss V2 强写实摄影（Spectrum 25步）：粗粝纪实人物、街景与自然颗粒真实感"
+        },
+        {
+          "value": "photographic",
+          "label": "自然光学摄影（Moss-Photographic，Spectrum 25步）：自然风景、外景建筑与自然光人像"
+        },
+        {
+          "value": "moody_cinema",
+          "label": "暗调情绪电影大片（Moss-Moody-Mix V6，Spectrum 25步）：悬疑/雨夜/强明暗对比电影场景"
+        },
+        {
+          "value": "ray_art",
+          "label": "史诗风景与造型艺术（Moss-RayArtshoot v1.2，Spectrum 25步）：大场景概念美术与强艺术张力"
+        },
+        {
+          "value": "anime_oneobsession",
+          "label": "OneObsession 2D 动漫/番剧（Spectrum 25步）：高精细二次元与动画角色定妆"
+        },
+        {
+          "value": "turbo_8step",
+          "label": "极速 8 步预览档（Moss_Turbo-winpic v1 int8）：快速试构图与抽卡预览"
+        }
+      ]
+    },
+    {
+      "name": "lora_preset",
+      "label": "MOSS LoRA 配方",
+      "type": "select",
+      "default": "none",
+      "options": [
+        {
+          "value": "none",
+          "label": "纯净主模型（不额外叠 LoRA）"
+        },
+        {
+          "value": "guanlan",
+          "label": "国风观澜（KOOK-MOSS-SFT-观澜）：强化国风古装、东方山水意境与画质层次"
+        },
+        {
+          "value": "retro_film",
+          "label": "复古电影胶片（TJFilm Style）：年代剧/港风/文艺电影颗粒与暖调胶片色"
+        },
+        {
+          "value": "canon_real",
+          "label": "佳能单反超写实（canon_moss，自动追加触发词 c2n0n）：纪实人像与自然风光相机质感"
+        },
+        {
+          "value": "ultra_real",
+          "label": "超现实材质光影（ultra_real_moss_v2）：强化皮肤纹理、布料材质与真实光影"
+        },
+        {
+          "value": "feverdream",
+          "label": "狂热梦境（feverdream）：奇幻/梦境/超现实意境风景与氛围大片"
+        },
+        {
+          "value": "realism_slider",
+          "label": "写实感增强滑块（Realism Slider +1.5）：在任意主模型上微调增强照片真实感"
+        },
+        {
+          "value": "nice_portrait",
+          "label": "柔和清新人像（nicegirls_v2）：柔和自然的女性人物定妆照"
+        }
+      ]
+    },
+    {
+      "name": "aspect",
+      "label": "画面比例",
+      "type": "segmented",
+      "default": "16:9",
+      "options": [
+        {
+          "value": "16:9",
+          "label": "16:9 横屏"
+        },
+        {
+          "value": "9:16",
+          "label": "9:16 竖屏"
+        },
+        {
+          "value": "1:1",
+          "label": "1:1 方形"
+        },
+        {
+          "value": "3:4",
+          "label": "3:4 海报"
+        },
+        {
+          "value": "4:3",
+          "label": "4:3 经典"
+        }
+      ]
+    },
+    {
+      "name": "resolution",
+      "label": "输出分辨率",
+      "type": "segmented",
+      "default": "1080p",
+      "options": [
+        {
+          "value": "1080p",
+          "label": "1080p"
+        },
+        {
+          "value": "2k",
+          "label": "2K"
+        },
+        {
+          "value": "4k",
+          "label": "4K"
+        }
+      ]
+    },
+    {
+      "name": "seed",
+      "label": "随机种子（留空自动随机）",
+      "type": "number",
+      "min": 0,
+      "step": 1
+    }
+  ],
+  "primary_actions": [
+    "generate_image"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "project_id": "demo_multisequence_mixed",
+  "title": "Demo_MultiSequence_Mixed",
+  "defaults": {
+    "image_backend": "moss",
+    "preset": "5070ti_balanced",
+    "aspect": "9:16",
+    "megapixels": 1.0,
+    "audio_mode": "native",
+    "steps": 8,
+    "seed": 2026112500,
+    "seed_policy": "increment",
+    "context_noise": 0.08,
+    "enable_nsfw_loras": false
+  },
+  "image_assets": [
+    {
+      "save_as": "demo_hero.png",
+      "backend": "moss",
+      "style": "sft_guanlan",
+      "aspect": "9:16",
+      "megapixels": 2.0,
+      "seed": 70001,
+      "prompt": "Vertical 9:16 cinematic portrait of a 25-year-old East Asian female detective with short dark bob hair, wearing a charcoal wool trench coat over a dark turtleneck, standing in moody overcast city light, sharp focus, 50mm lens."
+    },
+    {
+      "save_as": "demo_city_skyline.png",
+      "backend": "moss",
+      "style": "sft_guanlan",
+      "aspect": "9:16",
+      "megapixels": 2.0,
+      "seed": 70002,
+      "prompt": "Vertical 9:16 cinematic wide aerial establishing shot of a misty rain-soaked East Asian metropolis at dusk, glowing river bridges and dense high-rise towers reflected in wet streets, moody teal-and-amber lighting."
+    }
+  ],
+  "sequences": [
+    {
+      "id": "seq_01_A",
+      "mode": "standalone",
+      "title": "分镜A（独立空镜 8s，无需潜空间续接）",
+      "segments": [
+        {
+          "duration": 8,
+          "images": [
+            "demo_city_skyline.png"
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the dusk cityscape environment in <Picture 1>, featuring misty river bridges, dense illuminated high-rise towers, and moody teal-and-amber twilight lighting.\n\nsummary:\n[reference generation] A slow establishing aerial glide across <Subject 1> as dusk settles.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - skyline architecture, misty river bridges, and teal-amber dusk lighting.\n\ndetailed_description:\nThe target video uses a moody live-action neo-noir cinematography style.\n[Shot 1] Opening across <Subject 1>, the camera glides forward smoothly over illuminated bridges and glistening skyscrapers as streaks of headlight traffic move below and low clouds keep drifting past glass towers through the final frame.\n\noverall_soundscape:\nDistant urban traffic hums beneath light evening rain and high-altitude wind.\n\nnon_diegetic_music:\nLow, atmospheric synth pads with a slow sparse piano note."
+        }
+      ]
+    },
+    {
+      "id": "seq_02_B",
+      "mode": "standalone",
+      "title": "分镜B（独立场景 12s，室内档案室独白）",
+      "segments": [
+        {
+          "duration": 12,
+          "images": [
+            "demo_hero.png"
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the 25-year-old East Asian female detective in <Picture 1>, with short dark bob hair, charcoal wool trench coat, and dark turtleneck.\n\nsummary:\n[reference generation] Inside a quiet archive room, <Subject 1> studies case photographs under a desk lamp and speaks an investigative observation.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, short dark bob hair, charcoal trench coat, and turtleneck.\n\ndetailed_description:\nThe target video uses a realistic live-action neo-noir crime thriller style.\n[Shot 1] A medium shot inside a dimly lit archive room frames <Subject 1> (S1), the female detective with a composed, crisp alto voice, leaning over a wooden table strewn with monochrome case photographs under a warm desk lamp. The camera pushes in slowly as she picks up a folded transit ticket, studies it closely, and says: <d>[Chinese] 三个案发现场，全都在同一条旧地铁线上。</d> She places the ticket beside a red-marked city map and looks up thoughtfully.\n\noverall_soundscape:\nSoft paper rustling, quiet indoor room tone, and faint rain tapping against a high window.\n\nnon_diegetic_music:\nSubtle plucked double-bass notes at a slow, deliberate tempo."
+        }
+      ]
+    },
+    {
+      "id": "seq_03_C",
+      "mode": "standalone",
+      "title": "分镜C（独立转场特写 5s，地铁进站）",
+      "segments": [
+        {
+          "duration": 5,
+          "images": [],
+          "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, a low-angle static shot on a dimly lit vintage underground subway platform shows twin warm headlights emerging from a dark concrete tunnel as a silver commuter train rushes past the frame in a blur of motion, rattling overhead fluorescent tubes.\n\noverall_soundscape: Deep metallic rail rumble rises into a loud rushing whoosh of air and screeching brakes echoing through the tiled station.\n\nnon_diegetic_music: A brief tense low cello swell."
+        }
+      ]
+    },
+    {
+      "id": "seq_04_DEFG",
+      "mode": "continuous",
+      "title": "分镜D-E-F-G（4段连贯潜空间续接，每段5s，连续跟踪戏）",
+      "segments": [
+        {
+          "duration": 5,
+          "images": [
+            "demo_hero.png"
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the 25-year-old East Asian female detective in <Picture 1>, with short dark bob hair and charcoal wool trench coat.\n\nsummary:\n[reference generation] Segment D: <Subject 1> steps off the subway train onto the dim tiled platform and scans the crowd.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, short bob hair, and charcoal trench coat.\n\ndetailed_description:\nThe target video uses a realistic live-action neo-noir thriller style.\n[Shot 1] A medium tracking shot frames <Subject 1> stepping out of sliding subway doors onto the fluorescent-lit tiled platform. She buttons the collar of her charcoal trench coat and turns her gaze sharply down the corridor toward a hurried silhouette.\n\noverall_soundscape:\nSubway door chimes beep, followed by brisk footsteps echoing on concrete tiles.\n\nnon_diegetic_music:\nA steady muted electronic pulse begins at a moderate tempo."
+        },
+        {
+          "duration": 5,
+          "images": [
+            "demo_hero.png"
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the 25-year-old East Asian female detective in <Picture 1>, with short dark bob hair and charcoal wool trench coat.\n\nsummary:\n[reference generation] Segment E: <Subject 1> weaves briskly past commuters toward the station exit stairs.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, short bob hair, and charcoal trench coat.\n\ndetailed_description:\nThe target video maintains a realistic live-action neo-noir thriller style.\n[Shot 1] Continuing smoothly along the subway platform, the camera tracks alongside <Subject 1> as she weaves cleanly between blurred commuters, accelerating toward a tiled stairwell marked by an illuminated green exit sign.\n\noverall_soundscape:\nQuickened heel footsteps mix with muffled crowd murmurs and distant station announcements.\n\nnon_diegetic_music:\nThe muted electronic pulse builds with light percussive clicks."
+        },
+        {
+          "duration": 5,
+          "images": [
+            "demo_hero.png"
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the 25-year-old East Asian female detective in <Picture 1>, with short dark bob hair and charcoal wool trench coat.\n\nsummary:\n[reference generation] Segment F: <Subject 1> climbs the concrete subway exit stairs into the rainy street above.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, short bob hair, and charcoal trench coat.\n\ndetailed_description:\nThe target video maintains a realistic live-action neo-noir thriller style.\n[Shot 1] Following <Subject 1> up the concrete stairwell, the camera tilts gently upward as cold night air and neon reflections pour down from street level. She climbs the final steps onto the rain-slicked sidewalk and pauses under the concrete overhang.\n\noverall_soundscape:\nEchoing stair footsteps open out into steady rain pattering on asphalt and passing cars.\n\nnon_diegetic_music:\nTense sustained strings enter over the rhythmic pulse."
+        },
+        {
+          "duration": 5,
+          "images": [
+            "demo_hero.png"
+          ],
+          "prompt": "subject_definitions:\n<Subject 1> is the 25-year-old East Asian female detective in <Picture 1>, with short dark bob hair and charcoal wool trench coat.\n\nsummary:\n[reference generation] Segment G: Under the rain overhang, <Subject 1> speaks into her collar radio as neon light reflects in her eyes.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, short bob hair, and charcoal trench coat.\n\ndetailed_description:\nThe target video maintains a realistic live-action neo-noir thriller style.\n[Shot 1] A medium close-up under the subway exit overhang shows <Subject 1> (S1) raising her right hand to press a small earpiece while watching the rainy street ahead. In her composed, crisp alto voice, <Subject 1> (S1) says: <d>[Chinese] 发现目标，正在老街方向移动。</d> Rain falls steadily across neon reflections behind her.\n\noverall_soundscape:\nA faint radio click precedes her voice against steady city rainfall.\n\nnon_diegetic_music:\nThe rhythmic pulse holds on a suspenseful sustained string chord and fades."
+        }
+      ]
+    }
+  ]
+}

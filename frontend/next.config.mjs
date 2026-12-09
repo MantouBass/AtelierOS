@@ -1,0 +1,46 @@
+import {fileURLToPath} from 'node:url';
+
+/** @type {import('next').NextConfig} */
+const isProd = process.env.NODE_ENV === 'production';
+const isDocker = process.env.DOCKER_BUILD === 'true';
+const isTauri = process.env.TAURI_BUILD === 'true';
+
+const BACKEND_URL = process.env.NEXT_PUBLIC_API_URL || 'http://127.0.0.1:17651';
+
+// Tauri build: output to frontend/out/ with no basePath (loaded via Tauri protocol)
+// Docker build: output to frontend/out/
+// Default prod: output to ../static/ with /static basePath
+const nextConfig = {
+    env: { NEXT_PUBLIC_SCRIPT_TOOLBOX_BASE_PATH: isProd && !isDocker && !isTauri ? '/static' : '' },
+    devIndicators: false,
+    outputFileTracingRoot: fileURLToPath(new URL('.', import.meta.url)),
+    output: isProd ? 'export' : undefined,
+    distDir: process.env.SCRIPT_TOOLBOX_NEXT_DIST_DIR || (isProd ? (isTauri ? 'out' : (isDocker ? 'out' : '../static')) : undefined),
+    basePath: isProd && !isDocker && !isTauri ? '/static' : undefined,
+    assetPrefix: isProd && !isDocker && !isTauri ? '/static' : undefined,
+    // Dev-only: proxy /api-proxy/* to backend to avoid CORS issues (e.g. file downloads)
+    async rewrites() {
+        return isProd ? [] : [
+            {
+                source: '/api-proxy/:path*',
+                destination: `${BACKEND_URL}/:path*`,
+            },
+        ];
+    },
+    images: {
+        unoptimized: true,
+        remotePatterns: [
+            {
+                protocol: "https",
+                hostname: "placehold.co",
+            },
+            {
+                protocol: "http",
+                hostname: "localhost",
+                port: "17177",
+            },
+        ],
+    },
+};
+
+export default nextConfig;

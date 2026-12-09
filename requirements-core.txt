@@ -1,0 +1,18 @@
+# Script Toolbox v1: local project management and text/model adapters.
+# Optional audio separation (Demucs/Torch) is intentionally not installed here.
+fastapi>=0.115.0,<1
+uvicorn[standard]>=0.30.0,<1
+python-multipart>=0.0.9
+dashscope>=1.20.0
+pydantic>=2.0.0,<3
+pydantic-settings>=2.0.0,<3
+defusedxml>=0.7.1
+python-dotenv>=1.0.0
+requests>=2.31.0
+certifi>=2026.10.18
+pyyaml>=6.0
+PyJWT>=2.8.0
+oss2>=2.18.0
+openai>=1.0.0
+pillow>=13.0.0
+

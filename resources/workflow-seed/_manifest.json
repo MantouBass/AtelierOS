@@ -1,0 +1,12 @@
+{
+  "source_program_archive": "ScriptToolbox-0.4.8-upgrade-20261107-202850.zip",
+  "source_program_sha256": "20338696b64d0b08c32e487941a86fbfd7247e033b15b0614f61ebe3dc9fb7cc",
+  "policy": "Retain definitions/bindings/model parameters; clear content/media defaults and private output prefixes. No installed profile input.",
+  "files": {
+    "_catalog.json": "3682395441428969567eaf09c88803325924a6242a926502f26d9768d94e2917",
+    "wf_1afef8e601a94b089d9b38027932ae1c.json": "3a9cebadba2a52c501febad1db6788ae6c5d3d122f7122a226b39562eff405e1",
+    "wf_913e0f8627c1488fa03d47bfc14aed85.json": "637eb123431e29af2b9b61d4144eb76d1438fd35a90717cfd66ddc4bab3e6967",
+    "wf_dd7b061329f4483993dbf272feaa26f4.json": "a49f657a9da90f7fcb2bb849d88f013cc479ef6841941f37b84afad878eee8e7",
+    "wf_ec069399e26148f38d07d3aa2ec7e184.json": "8ace7e3bd50b409e18e3ec645a58bddef08aec81eee7d9f50306f06a8383a6fb"
+  }
+}

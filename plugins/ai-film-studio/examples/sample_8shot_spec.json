@@ -1,0 +1,70 @@
+{
+  "title": "H3_8Shot_Demo",
+  "preset": "5070ti_balanced",
+  "aspect": "9:16",
+  "megapixels": 1.0,
+  "audio_mode": "native",
+  "steps": 8,
+  "seed": 20261125,
+  "seed_policy": "increment",
+  "context_noise": 0.12,
+  "latent_continue": true,
+  "latent_cache": "demo_cyber_courier",
+  "reload_tail": true,
+  "reset_tail_cache": false,
+  "enable_nsfw_loras": false,
+  "range": {
+    "start": 1,
+    "end": 8
+  },
+  "segments": [
+    {
+      "duration": 5,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium shot frames a young East Asian female courier in her early twenties wearing a matte-black waterproof techwear jacket with reflective silver seams and wet shoulder-length dark hair, standing under a flickering cyan awning in a rain-drenched neon alley at night. Raindrops streak down a small metallic data case clutched in her gloved hands. The camera pushes in with small amplitude at slow speed as the young woman with a clear, steady alto voice (S1) looks down at a blinking amber indicator on the case and says: <d>[Chinese] 信号还在闪，必须在零点前送到。</d>\n\noverall_soundscape: Heavy rain patters steadily against metal awnings and wet asphalt while distant city traffic hums underneath. Faint electronic beeps pulse from the handheld case.\n\nnon_diegetic_music: A low analog synth bass pulse at a moderate tempo with sparse metallic percussion.",
+      "images": [],
+      "loras": []
+    },
+    {
+      "duration": 5,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, continuing seamlessly in the rain-drenched neon alley, the young East Asian female courier in the matte-black techwear jacket with reflective silver seams tucks the blinking metallic data case securely under her left arm and steps out from beneath the cyan awning into the falling rain. The camera tracks backward at moderate speed ahead of her as her boots splash through neon-lit puddles reflecting magenta signage reading \"维修站\".\n\noverall_soundscape: Boots splash rhythmically through shallow puddles amid steady rainfall and a low transformer hum from overhead cables.\n\nnon_diegetic_music: The analog synth bass pulse continues steadily, joined by a tense arpeggiated synthesizer pattern.",
+      "images": [],
+      "loras": []
+    },
+    {
+      "duration": 5,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, a tracking medium-wide shot follows the same wet-haired young female courier in the black silver-seamed techwear jacket as she turns sharply around a stacked cargo container corner into a narrow steam-filled walkway. White steam vents hiss from iron pipes along the brick wall while she glances over her shoulder, breathing audibly, then accelerates forward.\n\noverall_soundscape: Pressurized steam hisses from wall pipes, mixing with rapid wet footsteps, rustling waterproof fabric, and quickened breathing.\n\nnon_diegetic_music: Driving electronic percussion builds slightly in volume beneath the steady arpeggiated synth.",
+      "images": [],
+      "loras": []
+    },
+    {
+      "duration": 5,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, at the end of the steam-filled walkway, the young female courier in the black techwear jacket reaches a rusted iron service stairwell illuminated by a warm overhead sodium lamp. The camera tilts up with small amplitude as she bounds up the metal steps two at a time, gripping the wet handrail with her right hand while keeping the metallic data case pressed against her side.\n\noverall_soundscape: Sharp metallic clangs echo with each boot step on the iron stairs while rain drums on corrugated roofing overhead.\n\nnon_diegetic_music: Urgent rhythmic synth pulses maintain momentum at a steady tempo.",
+      "images": [],
+      "loras": []
+    },
+    {
+      "duration": 5,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, the young female courier pushes open a heavy steel rooftop door and emerges onto a wind-swept high-rise roof overlooking a vast nocturnal skyline of glowing towers. Wind catches her wet dark hair as the camera arcs slightly right to frame her striding toward a glass communications kiosk in the center of the roof.\n\noverall_soundscape: A heavy steel latch clanks open, giving way to rushing rooftop wind and softer rain against glass panels.\n\nnon_diegetic_music: Sustained atmospheric synth pads widen over the steady electronic pulse.",
+      "images": [],
+      "loras": []
+    },
+    {
+      "duration": 5,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium close-up inside the open glass rooftop kiosk shows the young female courier setting the metallic data case onto a brushed-steel console terminal. The camera pushes in slowly as she unlatches the twin clasps; cool blue light from the open lid illuminates her rain-streaked face while she exhales softly.\n\noverall_soundscape: Metallic latches click crisply, followed by a clean electronic chime from the console and muffled wind outside the glass.\n\nnon_diegetic_music: The percussion drops out, leaving soft sustained synth chords and high crystalline notes.",
+      "images": [],
+      "loras": []
+    },
+    {
+      "duration": 5,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, a close-up frames the courier's gloved fingers connecting a braided fiber cable from the console into the glowing blue core inside the metallic case. Progress bars sweep across the glass display reading \"100%\" in crisp cyan text. Tilting up to her face, the young woman with a clear alto voice (S1) says quietly: <d>[Chinese] 传输完成，赶上了。</d>\n\noverall_soundscape: A tactile connector click leads into a rising digital transfer tone that resolves with a soft confirmation beep.\n\nnon_diegetic_music: Warm, resolved synthesizer chords swell gently at a slow tempo.",
+      "images": [],
+      "loras": []
+    },
+    {
+      "duration": 5,
+      "prompt": "integrated_multimodal_description: [Shot 1] Live-action, cinematic, a medium-wide shot shows the young female courier stepping back to the rooftop railing as the rain eases into a light mist. Warm dawn-blue light begins to edge the distant city horizon while glowing towers reflect in wet rooftop puddles. The camera pulls out with small amplitude at slow speed as she rests both hands on the railing and looks out calmly across the waking city.\n\noverall_soundscape: Gentle rooftop breeze and occasional water droplets dripping from the railing over quiet distant city ambience.\n\nnon_diegetic_music: Soft ambient synth pads and a single sustained piano chord slowly fade out.",
+      "images": [],
+      "loras": []
+    }
+  ]
+}

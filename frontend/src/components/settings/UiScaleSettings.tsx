@@ -1,0 +1,10 @@
+'use client';
+import {useEffect,useState} from 'react';
+import {useSettingsStore} from '@/store/settingsStore';
+import {DEFAULT_SCALE,SCALE_PERCENTAGES} from '@/lib/uiScale';
+export default function UiScaleSettings(){
+ const preference=useSettingsStore(state=>state.uiScale),set=useSettingsStore(state=>state.setUiScale);
+ const [effective,setEffective]=useState('100'),[automatic,setAutomatic]=useState(false);
+ useEffect(()=>{const update=()=>{setEffective(document.documentElement.dataset.uiScale||'100');setAutomatic(document.documentElement.dataset.uiScaleAutomatic==='true');};update();window.addEventListener('script-toolbox-ui-scale',update);return()=>window.removeEventListener('script-toolbox-ui-scale',update);},[]);
+ return <section aria-label="界面缩放" className="space-y-3 rounded-lg border border-glass-border p-4"><h3 className="font-semibold">界面缩放 · {effective}%</h3><label className="flex flex-wrap items-center gap-3">模式<select aria-label="界面缩放模式" className="glass-input" value={preference.mode==='host'?'auto':preference.mode} onChange={e=>set({...preference,mode:e.target.value as 'auto'|'manual'})}><option value="auto">跟随窗口</option><option value="manual">手动</option></select></label><label className="flex flex-wrap items-center gap-3">{preference.mode==='manual'?'显示比例':'固定比例 / 宿主回退'}<select aria-label="界面缩放比例" className="glass-input" value={preference.percent} onChange={e=>set({...preference,percent:Number(e.target.value)})}>{SCALE_PERCENTAGES.map(n=><option key={n} value={n}>{n}%</option>)}</select></label>{preference.mode!=='manual'&&<><label className="block">舒适度 {preference.comfort}%<input aria-label="缩放舒适度" type="range" min="80" max="160" value={preference.comfort} onChange={e=>set({...preference,comfort:Number(e.target.value)})}/></label><p className="text-sm text-text-secondary">{automatic?'当前宿主支持跟随窗口，自动范围87.5%–125%，叠加舒适度后限制80%–200%。':'当前宿主没有确认原生缩放为100%，使用固定应用比例，保留浏览器和系统原生缩放。支持的桌面入口就绪后会自动切换。'}</p></>}<button type="button" className="glass-button" onClick={()=>set(DEFAULT_SCALE)}>恢复默认缩放</button><p className="text-sm text-text-muted">只调整界面显示；图片、视频输出与文档保存字号保持原值。</p></section>;
+}

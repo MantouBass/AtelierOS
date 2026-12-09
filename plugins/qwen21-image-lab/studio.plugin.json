@@ -1,0 +1,172 @@
+{
+  "contract_version": "1.0.0",
+  "id": "qwen21-image-lab",
+  "name": "Qwen-Image-2.1 极速出图实验室",
+  "version": "1.0.0",
+  "category": "image",
+  "layout_mode": "workbench",
+  "icon": "image",
+  "description": "独立 ComfyUI 文生图工作台，提供五套 Qwen-Image-2.1 八步风格、五种画幅与三档分辨率，成图同步至全局素材架。",
+  "guide_steps": [
+    "① 填写画面提示词，按需填写负向提示词或绑定可选的提示词润色模型。",
+    "② 选择 Qwen-Image-2.1 风格、画幅和分辨率，按需指定种子，然后点击生成图片。",
+    "③ 在画廊查看成图。图片保存到 ComfyUI/output/AI_Image_Lab/qwen21/，并同步至全局「素材架」。"
+  ],
+  "adapter": {
+    "type": "python_cli",
+    "script": "scripts/studio_adapter.py",
+    "python_discovery": [
+      "env:STUDIO_PYTHON",
+      "comfy_portable",
+      "system_python"
+    ],
+    "skill_doc": "SKILL.md",
+    "version_file": "VERSION"
+  },
+  "compute_profiles": [
+    {
+      "id": "local_comfyui",
+      "label": "本机 ComfyUI（Qwen-Image-2.1）",
+      "connection_kind": "comfyui",
+      "default": true,
+      "description": "使用本机 ComfyUI 的 Qwen-Image-2.1 文生图工作流。"
+    },
+    {
+      "id": "remote_comfyui",
+      "label": "局域网或远程 ComfyUI",
+      "connection_kind": "comfyui",
+      "default": false,
+      "description": "连接已配置 Qwen-Image-2.1 文生图工作流的远程 ComfyUI。"
+    }
+  ],
+  "model_roles": [
+    {
+      "id": "director",
+      "label": "提示词润色模型（可选）",
+      "required": false,
+      "recommended_tier": "economy",
+      "examples": [
+        "DeepSeek",
+        "GPT-5.6",
+        "Gemini 4 Neon"
+      ]
+    }
+  ],
+  "inputs": [
+    "document"
+  ],
+  "outputs": [
+    "image"
+  ],
+  "surfaces": [
+    "parameter_form",
+    "image_gallery",
+    "live_progress",
+    "artifact_shelf"
+  ],
+  "controls": [
+    {
+      "name": "prompt",
+      "label": "画面提示词",
+      "description": "描述主体、构图、环境、光线和材质。",
+      "type": "textarea",
+      "required": true,
+      "default": ""
+    },
+    {
+      "name": "negative_prompt",
+      "label": "负向提示词（可选）",
+      "description": "填写希望排除的画面元素。",
+      "type": "text",
+      "required": false,
+      "default": ""
+    },
+    {
+      "name": "style",
+      "label": "Qwen-Image-2.1 风格",
+      "type": "select",
+      "default": "turbo_8step",
+      "options": [
+        {
+          "value": "turbo_8step",
+          "label": "默认推荐（官方 Turbo 8步）：qwen-image-2.1-turbo-int8 — 极速8步、强中文/多主体构图服从度，直出干净锚点图"
+        },
+        {
+          "value": "asian_portrait",
+          "label": "东亚人物写实（Hina AsianMix v3）：Turbo 8步 + 亚洲写实人像 LoRA，东方人像自然不僵硬"
+        },
+        {
+          "value": "realism_noctq",
+          "label": "深度写实质感（NoctQ v4 + 8步加速 LoRA）：强真实光影、人像皮肤与环境细节"
+        },
+        {
+          "value": "ray_art",
+          "label": "艺术/电影概念风格（RayQwen21 + 8步加速 LoRA）：强色彩张力与史诗场景氛围"
+        },
+        {
+          "value": "anime_2d",
+          "label": "2D 动漫插画（Nick 2Anime）：Turbo 8步 + 动漫风格 LoRA"
+        }
+      ]
+    },
+    {
+      "name": "aspect",
+      "label": "画面比例",
+      "type": "segmented",
+      "default": "16:9",
+      "options": [
+        {
+          "value": "16:9",
+          "label": "16:9 横屏"
+        },
+        {
+          "value": "9:16",
+          "label": "9:16 竖屏"
+        },
+        {
+          "value": "1:1",
+          "label": "1:1 方形"
+        },
+        {
+          "value": "3:4",
+          "label": "3:4 竖版"
+        },
+        {
+          "value": "4:3",
+          "label": "4:3 横版"
+        }
+      ]
+    },
+    {
+      "name": "resolution",
+      "label": "输出分辨率",
+      "type": "segmented",
+      "default": "1080p",
+      "options": [
+        {
+          "value": "1080p",
+          "label": "1080p"
+        },
+        {
+          "value": "2k",
+          "label": "2K"
+        },
+        {
+          "value": "4k",
+          "label": "4K"
+        }
+      ]
+    },
+    {
+      "name": "seed",
+      "label": "随机种子（留空自动随机）",
+      "type": "number",
+      "min": 0,
+      "step": 1,
+      "required": false
+    }
+  ],
+  "primary_actions": [
+    "generate_image"
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "contract_version": "1.0.0",
+  "id": "ai-film-studio",
+  "name": "全自动 AI 影棚",
+  "version": "3.14.2",
+  "category": "film",
+  "layout_mode": "pipeline",
+  "icon": "film",
+  "description": "6 闸门 AI 短片与长片制片工作台：剧本表演谱、多引擎定妆图、VoxCPM2 48kHz 试音与可控克隆、MiniMax H3 分镜渲染、SeedVR2 放大与母带封装。",
+  "adapter": {
+    "type": "python_cli",
+    "script": "scripts/studio_adapter.py",
+    "python_discovery": [
+      "env:STUDIO_PYTHON",
+      "comfy_portable",
+      "system_python"
+    ],
+    "skill_doc": "SKILL.md",
+    "version_file": "VERSION"
+  },
+  "compute_profiles": [
+    {
+      "id": "local_comfyui",
+      "label": "本机 ComfyUI + 本地 VoxCPM2",
+      "connection_kind": "comfyui",
+      "default": true,
+      "description": "使用本机 ComfyUI 与便携目录内权重完成全流程生图、配音、视频与放大。"
+    },
+    {
+      "id": "remote_comfyui",
+      "label": "局域网 / 远程 ComfyUI 节点",
+      "connection_kind": "comfyui",
+      "default": false,
+      "description": "连接远程 GPU 主机的 ComfyUI 接口（需通过 --comfy-url 指定节点地址）。"
+    }
+  ],
+  "model_roles": [
+    {
+      "id": "director",
+      "label": "创意导演模型（闸门 ①②：剧本 / 表演谱 / 提示词）",
+      "required": false,
+      "recommended_tier": "frontier",
+      "examples": ["Gemini 4 Neon", "Claude", "GPT-5"]
+    },
+    {
+      "id": "executor",
+      "label": "执行代理模型（闸门 ③–⑥ 按需：看脸选声 / 单镜改词 / 报错排错）",
+      "required": false,
+      "recommended_tier": "economy",
+      "examples": ["DeepSeek", "GPT-5.6", "Qwen"]
+    }
+  ],
+  "inputs": ["image", "audio", "document"],
+  "outputs": ["image", "audio", "video", "document"],
+  "stages": [
+    {
+      "id": "gate1_screenplay",
+      "order": 1,
+      "title": "剧本与表演谱",
+      "subtitle": "内容驱动时长 · 声音人设卡 · 中文台词表演导演谱 · 导演全自动运镜与短剧调度 · 动态分镜表",
+      "guide_steps": [
+        "① 在右侧「导演协助」输入故事题材与风格，生成剧本、中文台词表演谱与《全集字数与时长核算表》（按 3.3–3.6 字/秒精算，单镜 ≤ 42 字 / ≤ 15s）；导演 AI 自动规划全片景别阶梯、前景视差、OTS 正反打与 H3 短剧节奏（不增额外提问），并标注每个场景锚点机位朝向（进/出同一地标须建反机位新场景，严禁轴线反转）及对白起声零滞后",
+        "② 审阅后点「采纳并直接保存」，满意后点右下角「确认本阶段，进入：分镜提示词与生图方案 →」"
+      ],
+      "stage_group": "creative",
+      "model_role": "director",
+      "approval_required": true,
+      "surfaces": ["document_workbench"],
+      "primary_actions": ["approve_gate"]
+    },
+    {
+      "id": "gate2_prompts",
+      "order": 2,
+      "title": "分镜提示词与生图方案",
+      "subtitle": "提示词编译 · Linter 0A–0K 自动体检（含运镜防呆板 0K、起声 0I-5 与轴线 0J）· 自动附带 MOSS 手绘黑白分镜宫格 · 拍板生图引擎",
+      "guide_steps": [
+        "① 在下方点击「编译为可执行配置」，把剧本自动编译进 project.json 并执行 Linter 0A–0K 体检（含影视运镜防呆板 0K、对白前置动作 0I-5 与空间轴线 0J 硬校验），同时自动生成 MOSS 手绘黑白 4/6/8 宫格分镜草图供第 3 步预演",
+        "② 查看系统按剧本自动推荐的生图引擎与三引擎主模型/LoRA 配套，可一键采纳或按需微调（MOSS / Qwen2.1 选分辨率；Krea2 选默认二采或二采+USD 放大）",
+        "③ 点击底部「批量生成定妆锚点图」进入视觉出图"
+      ],
+      "stage_group": "creative",
+      "model_role": "director",
+      "approval_required": true,
+      "surfaces": ["document_workbench", "parameter_form"],
+      "controls": [
+        {
+          "name": "image_backend",
+          "label": "生图引擎",
+          "type": "card_select",
+          "default": "moss",
+          "options": [
+            { "value": "moss", "label": "MOSS-Image-Spectrum", "description": "高写实与长文排版精准控制" },
+            { "value": "krea2", "label": "Krea 2 双采极清", "description": "写实肤质、古装影视与细腻光影" },
+            { "value": "qwen21", "label": "Qwen-Image 2.1", "description": "复杂中文构图与二次元/国风风格" }
+          ]
+        },
+        {
+          "name": "krea2_mode",
+          "label": "Krea 2 清晰度模式",
+          "type": "segmented",
+          "default": "two_pass",
+          "visible_when": { "image_backend": "krea2" },
+          "options": [
+            { "value": "two_pass", "label": "默认二采（快/稳）" },
+            { "value": "usd_upscale", "label": "二采 + USD 放大" }
+          ]
+        },
+        {
+          "name": "image_res",
+          "label": "定妆图分辨率",
+          "type": "segmented",
+          "default": "1080p",
+          "visible_when": { "image_backend": ["moss", "qwen21"] },
+          "options": [
+            { "value": "1080p", "label": "1080p（默认）" },
+            { "value": "2k", "label": "2K" },
+            { "value": "4k", "label": "4K" }
+          ]
+        },
+        {
+          "name": "moss_style",
+          "label": "MOSS 主模型风格",
+          "type": "select",
+          "default": "paxsinica_v3",
+          "visible_when": { "image_backend": "moss" },
+          "options": [
+            { "value": "paxsinica_v3", "label": "PaxSinica V3（默认全能·影视/国风/写实）" },
+            { "value": "sft_guanlan", "label": "官方 SFT + 观澜（高布局服从·国风定妆）" },
+            { "value": "sft_base", "label": "官方纯净 SFT（严守提示词·多主体构图）" },
+            { "value": "refined_realism", "label": "绮真 RefinedRealism v3（真人写实人像）" },
+            { "value": "dirty_realism", "label": "DirtyMoss V2（粗粝纪实摄影/街景）" },
+            { "value": "photographic", "label": "自然光学摄影（外景建筑/自然光人像）" },
+            { "value": "moody_cinema", "label": "暗调情绪电影 Moody V6（悬疑/雨夜大片）" },
+            { "value": "ray_art", "label": "史诗概念艺术 RayArtshoot（宏大场景）" },
+            { "value": "anime_oneobsession", "label": "OneObsession 2D 动漫（高精细二次元）" },
+            { "value": "turbo_8step", "label": "Turbo 8步极速预览（快速试构图）" }
+          ]
+        },
+        {
+          "name": "moss_lora",
+          "label": "MOSS LoRA 配方",
+          "type": "select",
+          "default": "none",
+          "visible_when": { "image_backend": "moss" },
+          "options": [
+            { "value": "none", "label": "无（纯净主模型）" },
+            { "value": "guanlan", "label": "国风观澜（古装/东方山水意境）" },
+            { "value": "retro_film", "label": "复古电影胶片 TJFilm（年代剧/港风/文艺）" },
+            { "value": "canon_real", "label": "佳能单反超写实 canon_moss（纪实人像风光）" },
+            { "value": "ultra_real", "label": "超现实材质光影 ultra_real（皮肤布料细节）" },
+            { "value": "feverdream", "label": "狂热梦境 feverdream（奇幻/梦境氛围）" },
+            { "value": "realism_slider", "label": "写实感增强滑块 Realism Slider +1.5" },
+            { "value": "nice_portrait", "label": "柔和清新人像 nicegirls_v2" },
+            { "value": "guanlan,retro_film", "label": "组合：国风观澜 + 复古胶片" },
+            { "value": "canon_real,nice_portrait", "label": "组合：佳能超写实 + 清新人像" }
+          ]
+        },
+        {
+          "name": "krea2_style",
+          "label": "Krea 2 主模型风格",
+          "type": "select",
+          "default": "cinematic_director",
+          "visible_when": { "image_backend": "krea2" },
+          "options": [
+            { "value": "cinematic_director", "label": "电影导演构图 serendipity_v30（默认全能）" },
+            { "value": "asian_portrait", "label": "东亚写实人物 intorealismAsian（精准东亚面孔）" },
+            { "value": "raw_film_skin", "label": "RAW 胶片毛孔质感 moodyKrea2Mix_v8" },
+            { "value": "natural_camera", "label": "日常真实相机 Softrealism（现代都市写实）" },
+            { "value": "beauty_aesthetic", "label": "真实唯美高清 AingmixKroma（古风/言情光影）" },
+            { "value": "landscape_art", "label": "史诗风景概念艺术 rayArtshoot_v5" },
+            { "value": "minimal_realism", "label": "纯粹极简写实 kWALUAN_v08（高 LoRA 兼容）" },
+            { "value": "photo_flex", "label": "通用照片写实 intorealismKrea2_v40" },
+            { "value": "semi_anime", "label": "半写实动漫 kALUAN_v03" },
+            { "value": "anime_genesis", "label": "纯 2D 动漫插画 seeKrea2_genesis_v2" }
+          ]
+        },
+        {
+          "name": "krea2_lora",
+          "label": "Krea 2 LoRA 配方",
+          "type": "select",
+          "default": "none",
+          "visible_when": { "image_backend": "krea2" },
+          "options": [
+            { "value": "none", "label": "无（纯净主模型）" },
+            { "value": "quad_view", "label": "角色四视图定妆 QuadView（强多角度一致）" },
+            { "value": "guofeng_classic", "label": "古韵国风优化（古装/汉唐建筑/山河）" },
+            { "value": "epic_cinematic_light", "label": "史诗电影柔光 MJ 影视柔光（大片氛围）" },
+            { "value": "mj_color_filter", "label": "高级电影色彩滤镜 MJ 风格滤镜" },
+            { "value": "fantasy_realism", "label": "真实幻想 0.55（仙侠/奇幻·不锁脸）" },
+            { "value": "asian_hina_portrait", "label": "亚洲精细人像 Hina v4（清透东方神态）" },
+            { "value": "charm_style", "label": "风情唯美氛围（古风/民国/都市女主）" },
+            { "value": "ins_portrait", "label": "现代时尚人像 Ins风（自然姿态）" },
+            { "value": "anime_illustration", "label": "二次元精细插画 GPT Image 2 Anime" },
+            { "value": "guofeng_classic,epic_cinematic_light", "label": "组合：古韵国风 + 史诗柔光" },
+            { "value": "quad_view,guofeng_classic", "label": "组合：四视图 + 古韵国风" },
+            { "value": "quad_view,asian_hina_portrait", "label": "组合：四视图 + 亚洲精细人像" }
+          ]
+        },
+        {
+          "name": "qwen21_style",
+          "label": "Qwen 2.1 风格预设",
+          "type": "select",
+          "default": "turbo_8step",
+          "visible_when": { "image_backend": "qwen21" },
+          "options": [
+            { "value": "turbo_8step", "label": "官方 Turbo 8步（默认极速·复杂中文构图）" },
+            { "value": "asian_portrait", "label": "东亚人物写实 Hina AsianMix v3" },
+            { "value": "realism_noctq", "label": "深度写实质感 NoctQ v4 + 8步加速" },
+            { "value": "ray_art", "label": "艺术电影概念 RayQwen21 + 8步加速" },
+            { "value": "anime_2d", "label": "2D 动漫插画 Nick 2Anime" }
+          ]
+        }
+      ],
+      "primary_actions": ["validate_project", "generate_storyboard", "generate_images", "approve_gate"]
+    },
+    {
+      "id": "gate3_anchors",
+      "order": 3,
+      "title": "定妆锚点图验收",
+      "subtitle": "MOSS 手绘黑白分镜宫格预演 · 角色四视图 · 场景 · 道具画廊审图 · 支持单张重出与 ZIT 局部修图",
+      "guide_steps": [
+        "① 可先点「生成手绘黑白分镜宫格 (MOSS)」预览构图与轴线，或在画廊逐张放大验收黑白分镜、角色四视图、场景与道具图",
+        "② 局部瑕疵可点单图「ZIT 局部修图」或「重出此图」，全部通过后进入下一步"
+      ],
+      "stage_group": "execution",
+      "model_role": "executor",
+      "approval_required": true,
+      "surfaces": ["image_gallery", "live_progress"],
+      "primary_actions": ["approve_gate", "generate_images", "generate_storyboard"]
+    },
+    {
+      "id": "gate4_voice_audio",
+      "order": 4,
+      "title": "试音选角与配音预合成",
+      "subtitle": "看脸 6 维翻译 · VoxCPM2 48kHz 三选一试音池 · 旁白与台词可控克隆",
+      "guide_steps": [
+        "① 点「生成试音池」对照定妆照试听 Take A/B/C，点「拍板此轨」锁角",
+        "② 点「预合成旁白与台词 WAV」自动完成配音与 H3 时长校准"
+      ],
+      "stage_group": "execution",
+      "model_role": "executor",
+      "approval_required": true,
+      "surfaces": ["audio_deck", "parameter_form", "live_progress"],
+      "controls": [
+        {
+          "name": "audition_takes",
+          "label": "每角色试音轨数",
+          "type": "segmented",
+          "default": 3,
+          "options": [
+            { "value": 1, "label": "1 轨" },
+            { "value": 2, "label": "2 轨" },
+            { "value": 3, "label": "3 轨（A/B/C 对比）" }
+          ]
+        }
+      ],
+      "primary_actions": ["audition_voices", "synth_audio", "approve_gate"]
+    },
+    {
+      "id": "gate5_video_render",
+      "order": 5,
+      "title": "开拍前听音与分镜渲染",
+      "subtitle": "终听成品台词/旁白 · 确认画幅像素 megapixels · 批量渲染 H3长视频最优工作流（pika_flex 6步 + drift_anchor=0.35）分镜并抽尾帧",
+      "guide_steps": [
+        "① 听一遍预合成台词与旁白，单句不满意可点该行「单句重配」",
+        "② 确认 megapixels 画幅像素后点底部「批量渲染 H3 分镜视频」"
+      ],
+      "stage_group": "execution",
+      "model_role": "executor",
+      "approval_required": true,
+      "surfaces": ["audio_deck", "parameter_form", "video_review", "live_progress"],
+      "controls": [
+        {
+          "name": "megapixels",
+          "label": "H3 视频画幅像素 (megapixels)",
+          "type": "segmented",
+          "default": 1.0,
+          "options": [
+            { "value": 0.75, "label": "0.75 MP（快速预览）" },
+            { "value": 1.0, "label": "1.0 MP（默认标准）" },
+            { "value": 1.25, "label": "1.25 MP（高细腻）" }
+          ]
+        }
+      ],
+      "primary_actions": ["render_videos", "approve_gate"]
+    },
+    {
+      "id": "gate6_review_master",
+      "order": 6,
+      "title": "分镜终审与最终交付",
+      "subtitle": "连播粗剪 · SeedVR2 放大 · 二选一交付：FFmpeg 一步成片（必带 ASS 装载字幕）或跨电脑剪映交付包",
+      "guide_steps": [
+        "① 在审片台逐条预览分镜与尾帧，不满意可单镜重渲",
+        "② 选择是否 SeedVR2 放大，再在「交付模式」二选一：① FFmpeg 一步到位成片（默认自带同名 ASS 装载字幕），或 ② 导出跨电脑剪映交付包（发同事后期）",
+        "③ 点底部「执行最终交付」完成出片；完成后可在审片台一键下载字幕或打开项目文件夹发同事"
+      ],
+      "stage_group": "execution",
+      "model_role": "executor",
+      "approval_required": true,
+      "surfaces": ["video_review", "parameter_form", "live_progress"],
+      "controls": [
+        {
+          "name": "upscale_preset",
+          "label": "第 ① 步 · 画面超分放大",
+          "type": "segmented",
+          "default": "1080p",
+          "options": [
+            { "value": "1080p", "label": "SeedVR2 1080p（推荐）" },
+            { "value": "2k", "label": "SeedVR2 2K 超清" },
+            { "value": "none", "label": "不放大（原版直出）" }
+          ]
+        },
+        {
+          "name": "delivery_mode",
+          "label": "第 ② 步 · 最终交付模式（二选一）",
+          "type": "card_select",
+          "default": "ffmpeg_master",
+          "options": [
+            { "value": "ffmpeg_master", "label": "FFmpeg 一步到位成片（05_master）", "description": "输出纯净母带 MP4 + 默认必带同名装载 ASS/SRT 字幕，可选硬烧与转场" },
+            { "value": "jianying_draft", "label": "导出跨电脑剪映交付包（06_jianying_draft）", "description": "不重复封装 MP4，生成含「一键导入剪映.cmd」的多轨草稿包，整包发同事零丢素材" }
+          ]
+        },
+        {
+          "name": "subtitle_style",
+          "label": "字幕样式（ASS 与剪映共用）",
+          "type": "segmented",
+          "default": "cinema",
+          "options": [
+            { "value": "cinema", "label": "电影白字黑边（默认）" },
+            { "value": "douyin", "label": "抖音大字高亮" }
+          ]
+        },
+        {
+          "name": "transition",
+          "label": "镜间转场（FFmpeg 成片）",
+          "type": "segmented",
+          "default": "none",
+          "visible_when": { "delivery_mode": "ffmpeg_master" },
+          "options": [
+            { "value": "none", "label": "无（无损直拷·默认）" },
+            { "value": "fade", "label": "柔和溶解" },
+            { "value": "fadeblack", "label": "黑场淡入淡出" }
+          ]
+        },
+        {
+          "name": "burn_subtitles",
+          "label": "额外输出硬烧 ASS 字幕版 (_SUB.mp4)",
+          "type": "toggle",
+          "default": false,
+          "visible_when": { "delivery_mode": "ffmpeg_master" },
+          "description": "默认已自动生成同名装载版 ASS 字幕（播放器可开关）；开启后额外用 RTX 硬件编码烧录一份硬字幕成片"
+        },
+        {
+          "name": "bgm_path",
+          "label": "背景音乐 BGM（可选，支持从素材架选取；剪映包会自动收拢进 02_audio/bgm/）",
+          "type": "artifact_picker",
+          "accept": ["audio"],
+          "default": ""
+        }
+      ],
+      "primary_actions": ["finish_master"]
+    }
+  ]
+}

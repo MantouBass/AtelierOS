@@ -1,0 +1,72 @@
+{
+  "title": "H3_MOSS_FullPipeline_Demo",
+  "image_backend": "moss",
+  "preset": "5070ti_balanced",
+  "aspect": "9:16",
+  "megapixels": 1.0,
+  "audio_mode": "native",
+  "steps": 8,
+  "seed": 20261125,
+  "seed_policy": "increment",
+  "context_noise": 0.12,
+  "latent_continue": true,
+  "latent_cache": "moss_cyber_courier_v1",
+  "reload_tail": true,
+  "reset_tail_cache": false,
+  "enable_nsfw_loras": false,
+  "image_assets": [
+    {
+      "save_as": "courier_hero_anchor.png",
+      "backend": "moss",
+      "style": "sft_guanlan",
+      "aspect": "9:16",
+      "megapixels": 2.0,
+      "seed": 88001,
+      "prompt": "Vertical 9:16 cinematic live-action medium portrait photograph of a 22-year-old East Asian female courier standing against a clean dark slate urban wall under soft cyan and warm amber rim lighting. She has damp shoulder-length straight black hair framing sharp expressive dark eyes, natural skin texture with a few fine rain droplets on her cheekbone, and wears a matte-black waterproof techwear jacket with distinct silver reflective seam piping along the collar and shoulders, black tactical gloves, and holds a compact brushed-aluminum data case with a glowing amber status LED. Crisp 50mm lens photography, shallow depth of field, cohesive cinematic color grading."
+    },
+    {
+      "save_as": "shot1_alley_open.png",
+      "backend": "moss",
+      "style": "sft_guanlan",
+      "aspect": "9:16",
+      "megapixels": 2.0,
+      "seed": 88002,
+      "prompt": "Vertical 9:16 cinematic live-action medium-wide shot in a rain-drenched narrow cyberpunk alley at night. Beneath a flickering cyan metal awning on the left, a 22-year-old East Asian female courier with damp shoulder-length black hair wearing a matte-black waterproof techwear jacket with silver reflective seam piping and black tactical gloves clutches a brushed-aluminum data case with a glowing amber LED in both hands, looking down at the indicator. Wet asphalt reflects glowing magenta Chinese neon signage reading \"维修站\" in the mid-ground, while rain streaks fall through volumetric mist."
+    }
+  ],
+  "range": {
+    "start": 1,
+    "end": 4
+  },
+  "segments": [
+    {
+      "duration": 5,
+      "first_frame": "shot1_alley_open.png",
+      "images": [
+        "courier_hero_anchor.png"
+      ],
+      "prompt": "subject_definitions:\n<Picture 1> is the first frame of [Shot 1], showing the rain-drenched neon alley with the female courier standing beneath the cyan awning.\n<Subject 1> is the 22-year-old East Asian female courier in <Picture 2>, with damp shoulder-length black hair, matte-black waterproof techwear jacket with silver reflective seam piping, black gloves, and a brushed-aluminum data case.\n\nsummary:\n[keyframe completion + reference generation] Starting from <Picture 1>, <Subject 1> checks the blinking amber LED on her aluminum data case under the rain-soaked awning and speaks before preparing to run.\n\nretention_analysis:\n<Picture 1> ([Shot 1] first frame): fully_preserved - exact opening composition, neon alley signage reading \"维修站\", and lighting.\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, damp shoulder-length black hair, silver-piped black techwear jacket, and aluminum case.\n\ndetailed_description:\nThe target video is in a realistic live-action nocturnal sci-fi thriller style with crisp rain reflections.\n[Shot 1] The shot begins from <Picture 1> in a medium-wide framing beneath the cyan metal awning in the rain-soaked alley. The camera pushes in with small amplitude at slow speed toward <Subject 1> (S1), the young East Asian female courier with a clear, steady alto voice, as raindrops streak down the brushed-aluminum data case in her gloved hands. Lifting her gaze slightly from the blinking amber LED, <Subject 1> (S1) says: <d>[Chinese] 信号还在闪，必须在零点前送到。</d> She closes her lips firmly and tucks the case securely against her left side.\n\noverall_soundscape:\nHeavy rain patters steadily against the metal awning and wet asphalt while faint electronic beeps pulse from the handheld case.\n\nnon_diegetic_music:\nA low analog synth bass pulse at a moderate tempo with sparse metallic percussion."
+    },
+    {
+      "duration": 5,
+      "images": [
+        "courier_hero_anchor.png"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old East Asian female courier in <Picture 1>, with damp shoulder-length black hair, matte-black waterproof techwear jacket with silver reflective seam piping, black tactical gloves, and brushed-aluminum data case.\n\nsummary:\n[reference generation] Continuing through the rainy neon alley, <Subject 1> sprints out from the awning, splashing through magenta-lit puddles.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, damp black hair, silver-piped black techwear jacket, and aluminum data case.\n\ndetailed_description:\nThe target video maintains a realistic live-action nocturnal sci-fi thriller style.\n[Shot 1] Seamlessly continuing her motion in the rain-drenched alley, <Subject 1> steps out into the falling rain clutching the aluminum data case under her left arm. The camera tracks backward at moderate speed ahead of <Subject 1> as her boots splash briskly through shallow puddles reflecting glowing magenta neon signage reading \"维修站\" along wet brick walls.\n\noverall_soundscape:\nBoots splash rhythmically through shallow puddles amid steady rainfall and a low transformer hum.\n\nnon_diegetic_music:\nDriving electronic percussion joins the steady analog synth bass pulse."
+    },
+    {
+      "duration": 5,
+      "images": [
+        "courier_hero_anchor.png"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old East Asian female courier in <Picture 1>, with damp shoulder-length black hair, matte-black waterproof techwear jacket with silver reflective seam piping, and brushed-aluminum data case.\n\nsummary:\n[reference generation] <Subject 1> dashes up an iron service stairwell and bursts onto a wind-swept rooftop.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, damp black hair, silver-piped techwear jacket, and aluminum case.\n\ndetailed_description:\nThe target video maintains a realistic live-action nocturnal sci-fi thriller style.\n[Shot 1] A tracking medium shot follows <Subject 1> as she bounds up wet iron service steps under a warm sodium lamp and pushes open a heavy steel door onto an open high-rise rooftop overlooking glowing city towers. Wind catches <Subject 1>'s damp dark hair while the camera arcs slightly right as she strides toward a glass communications terminal.\n\noverall_soundscape:\nSharp metallic footsteps clang on iron stairs, followed by a heavy steel latch opening into rushing rooftop wind.\n\nnon_diegetic_music:\nSustained atmospheric synth pads widen over urgent rhythmic pulses."
+    },
+    {
+      "duration": 5,
+      "images": [
+        "courier_hero_anchor.png"
+      ],
+      "prompt": "subject_definitions:\n<Subject 1> is the 22-year-old East Asian female courier in <Picture 1>, with damp shoulder-length black hair, matte-black waterproof techwear jacket with silver reflective seam piping, and brushed-aluminum data case.\n\nsummary:\n[reference generation] Inside the rooftop terminal, <Subject 1> docks the data case, completes the upload, and speaks in relief.\n\nretention_analysis:\n<Subject 1> (appears in [Shot 1]): fully_preserved - facial identity, damp black hair, and silver-piped black techwear jacket.\n\ndetailed_description:\nThe target video maintains a realistic live-action nocturnal sci-fi thriller style.\n[Shot 1] A medium close-up inside the glass rooftop kiosk frames <Subject 1> (S1) placing the aluminum data case onto a glowing console and plugging a braided fiber cable into its blue core. Cyan text reading \"100%\" illuminates her rain-streaked face as the camera pushes in slowly. Exhaling softly, <Subject 1> (S1) says in her clear alto voice: <d>[Chinese] 传输完成，赶上了。</d>\n\noverall_soundscape:\nA crisp connector click leads into a rising digital transfer chime and soft confirmation beep over muffled wind.\n\nnon_diegetic_music:\nWarm, resolved synthesizer chords swell gently and fade out."
+    }
+  ]
+}
